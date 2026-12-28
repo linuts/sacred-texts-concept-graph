@@ -295,8 +295,14 @@ st.current = { mode, shown, concept, crossOnly, thr, orbit, sel, theme, vis, hit
 useEffect(() => { goalPos.current = targetPositions(layout, concept); }, [layout, concept]);
 const didFit = useRef<boolean>(false);
 useEffect(() => { if (!didFit.current) { didFit.current = true; return; } const s = st.current; if (s.sel && (s.sel.kind === "book" || s.sel.kind === "pair")) return; const t = setTimeout(() => fitView(), 20); return () => clearTimeout(t); }, [shown, off, layout, concept, thr]);
-// fixed modal stays centered without scrollIntoView
-useEffect(() => { if (!showGuide) return; const h = (e: KeyboardEvent) => { if (e.key === "Escape") setShowGuide(false); }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, [showGuide]);
+useEffect(() => {
+if (!showGuide) return;
+const prevH = document.documentElement.style.overflow, prevB = document.body.style.overflow;
+document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden";
+const h = (e: KeyboardEvent) => { if (e.key === "Escape") setShowGuide(false); };
+window.addEventListener("keydown", h);
+return () => { window.removeEventListener("keydown", h); document.documentElement.style.overflow = prevH; document.body.style.overflow = prevB; };
+}, [showGuide]);
 
 const flyTo = useCallback((p: number[], dist: number) => { tgt.current.t = p.slice(); tgt.current.dist = dist; }, []);
 const ensureShown = useCallback((ris: number[]) => { setShown((c) => { const add = ris.filter((r) => !c.includes(r)); return add.length ? [...c, ...add] : c; }); }, []);
@@ -1200,7 +1206,7 @@ const step = (n: string, title: string, body: string): ReactNode => (
 </div>
 );
 return (
-<div role="dialog" aria-modal="true" aria-label="Welcome guide" onClick={closeGuide} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: narrow ? "12px" : "28px 16px", overflowY: "auto" }}>
+<div role="dialog" aria-modal="true" aria-label="Welcome guide" onClick={closeGuide} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: narrow ? "12px" : "28px 16px", overflowY: "auto", overscrollBehavior: "contain", touchAction: "none" }}>
 <div ref={guideRef} onClick={(e: { stopPropagation: () => void }) => e.stopPropagation()} style={{ width: "100%", maxWidth: 540, background: theme.bg.elevated, color: theme.text.primary, border: "1px solid " + theme.border.default, borderRadius: 16, padding: narrow ? "16px 16px 14px" : "20px 22px 16px", fontFamily: font, boxShadow: "0 20px 60px rgba(0,0,0,0.35)" }}>
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
 <div style={{ fontSize: 20, lineHeight: "26px", fontWeight: 600 }}>A 3D map of the world's sacred texts</div>
