@@ -295,6 +295,8 @@ const st = useRef({ mode, shown, concept, crossOnly, thr, orbit, sel, theme, vis
 st.current = { mode, shown, concept, crossOnly, thr, orbit, sel, theme, vis, hits, goldOn, layout };
 
 useEffect(() => { goalPos.current = targetPositions(layout, concept); }, [layout, concept]);
+const didFit = useRef<boolean>(false);
+useEffect(() => { if (!didFit.current) { didFit.current = true; return; } const s = st.current; if (s.sel && (s.sel.kind === "book" || s.sel.kind === "pair")) return; const t = setTimeout(() => fitView(), 20); return () => clearTimeout(t); }, [shown, off, layout, concept, thr]);
 useEffect(() => { if (!showGuide) return; const t = setTimeout(() => { try { guideRef.current?.scrollIntoView({ block: "start" }); } catch (_e) { /* ignore */ } }, 60); return () => clearTimeout(t); }, [showGuide]);
 useEffect(() => { if (!showGuide) return; const h = (e: KeyboardEvent) => { if (e.key === "Escape") setShowGuide(false); }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, [showGuide]);
 
@@ -1395,9 +1397,6 @@ const canvasNode = (
 <div style={{ position: "absolute", top: 10, left: 10, right: 10, display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap-reverse", gap: 8, pointerEvents: "none" }}>
 <span />
 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end", marginLeft: "auto", pointerEvents: "auto" }}>
-{tool("+", "Zoom in", () => zoom(0.8), "zi")}
-{tool("−", "Zoom out", () => zoom(1.25), "zo")}
-{tool("Fit", "Frame the visible books (or the selected ones)", fitView, "fit")}
 {tool("Reset", "Return to the starting angle", resetView, "rs")}
 {tool(orbit ? "Pause spin" : "Spin", orbit ? "Stop the slow automatic rotation" : "Slowly rotate the scene", () => setOrbit(!orbit), "sp")}
 </div>
@@ -1412,27 +1411,27 @@ const canvasNode = (
 </div>
 ) : null}
 {thrUser !== null && autoThr.own && !autoThr.xs.some((v) => v >= thr) ? (
-<div style={{ position: "absolute", left: 10, right: 10, top: 56, margin: "0 auto", maxWidth: 360, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "center", padding: "6px 10px", background: theme.bg.elevated, border: "1px solid " + theme.border.default, borderRadius: 12, ...small }}>
+<div style={{ position: "absolute", left: 10, right: 10, top: 54, margin: "0 auto", maxWidth: "min(360px, calc(100% - 20px))", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "center", padding: "6px 10px", background: theme.bg.elevated, border: "1px solid " + theme.border.default, borderRadius: 12, ...small }}>
 <span>No links here reach {pct(thr)} (strongest is {pct(Math.max(...autoThr.xs))}).</span>
 <button onClick={() => setThrUser(null)} style={{ minHeight: TGT, padding: "0 12px", borderRadius: 999, border: "1px solid " + theme.border.default, background: "transparent", color: theme.text.primary, fontSize: 12, fontFamily: font, cursor: "pointer" }}>Use Auto</button>
 </div>
 ) : null}
 {sel && (sel.kind === "book" || sel.kind === "pair") ? (
-<div role="status" aria-label="Selection" style={{ position: "absolute", left: 10, bottom: concept >= 0 && shown.length > 0 ? 38 + TGT + 8 : 38, maxWidth: "calc(100% - 20px)", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 6, minHeight: TGT, padding: "0 4px 0 12px", background: theme.bg.elevated, border: "1px solid " + theme.border.default, borderRadius: 999, color: theme.text.primary, fontSize: 13, fontFamily: font }}>
+<div role="status" aria-label="Selection" style={{ position: "absolute", left: 10, bottom: (coarse ? 78 : 42) + (concept >= 0 && shown.length > 0 ? TGT + 8 : 0), maxWidth: "calc(100% - 20px)", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 6, minHeight: TGT, padding: "0 4px 0 12px", background: theme.bg.elevated, border: "1px solid " + theme.border.default, borderRadius: 999, color: theme.text.primary, fontSize: 13, fontFamily: font }}>
 <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: 9, flex: "none", background: COLORS[DATA.B[sel.kind === "book" ? sel.i : sel.a][1]] }} />
 <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sel.kind === "book" ? <>Book: <b style={{ fontWeight: 600 }}>{DATA.B[sel.i][0]}</b></> : <b style={{ fontWeight: 600 }}>{DATA.B[sel.a][0] + " ↔ " + DATA.B[sel.b][0]}</b>}</span>
 <button onClick={() => setSel(null)} aria-label="Clear selection" title="Clear selection" style={{ flex: "none", border: "none", background: "transparent", color: theme.text.secondary, fontSize: 16, cursor: "pointer", minWidth: TGT, minHeight: TGT, borderRadius: 999, fontFamily: font }}>×</button>
 </div>
 ) : null}
 {concept >= 0 && shown.length > 0 ? (
-<div role="status" aria-label={"Theme: " + DATA.C[concept][0]} style={{ position: "absolute", left: 10, bottom: 38, maxWidth: "calc(100% - 20px)", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 6, minHeight: TGT, padding: "0 4px 0 12px", background: theme.bg.elevated, border: "1px solid " + theme.border.default, borderRadius: 999, color: theme.text.primary, fontSize: 12, fontFamily: font }}>
+<div role="status" aria-label={"Theme: " + DATA.C[concept][0]} style={{ position: "absolute", left: 10, bottom: coarse ? 78 : 42, maxWidth: "calc(100% - 20px)", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 6, minHeight: TGT, padding: "0 4px 0 12px", background: theme.bg.elevated, border: "1px solid " + theme.border.default, borderRadius: 999, color: theme.text.primary, fontSize: 12, fontFamily: font }}>
 <span aria-hidden="true" style={{ color: theme.text.primary, fontSize: 12, flex: "none" }}>◆</span>
 <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Theme: <b style={{ fontWeight: 600 }}>{DATA.C[concept][0]}</b><span style={{ color: theme.text.secondary }}>{layout === "similarity" ? " · strongest near center" : ""}</span></span>
 <button onClick={() => selectConcept(-1)} aria-label="Clear theme" title="Clear theme" style={{ flex: "none", border: "none", background: "transparent", color: theme.text.secondary, fontSize: 16, cursor: "pointer", minWidth: TGT, minHeight: TGT, borderRadius: 999, fontFamily: font }}>×</button>
 </div>
 ) : null}
 {shown.length > 0 && visCount > 0 && hiddenCount > 0 ? (
-<div style={{ position: "absolute", right: 10, bottom: 38 + (concept >= 0 ? TGT + 8 : 0) + (sel && sel.kind !== "concept" ? TGT + 8 : 0), background: theme.bg.elevated, border: "1px solid " + theme.border.subtle, borderRadius: 8, padding: "3px 8px", ...small, pointerEvents: "none" }}>{hiddenCount} unrelated book{hiddenCount === 1 ? "" : "s"} hidden</div>
+<div style={{ position: "absolute", left: 10, top: 10, maxWidth: "calc(100% - 170px)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", background: theme.bg.elevated, border: "1px solid " + theme.border.subtle, borderRadius: 8, padding: "4px 8px", ...small, pointerEvents: "none" }}>{hiddenCount} unrelated book{hiddenCount === 1 ? "" : "s"} hidden</div>
 ) : null}
 {shown.length === 0 ? (
 <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", padding: 24 }}>
@@ -1443,7 +1442,7 @@ const canvasNode = (
 </div>
 </div>
 ) : null}
-{tradHl && !pip ? (() => { const ri = DATA.B[tradHl.b][1]; const tw = 230, thh = 62; const W0 = canvasRef.current ? canvasRef.current.clientWidth : 600, H0 = canvasRef.current ? canvasRef.current.clientHeight : 400; const left = Math.max(6, Math.min(tradHl.x + (tradHl.up ? -tw / 2 : 14), W0 - tw - 6)); let top = tradHl.up ? tradHl.y - thh - 22 : tradHl.y + 16; if (top < 6) top = tradHl.y + 22; top = Math.max(6, Math.min(top, H0 - thh - 6)); const inView = BOOKS_OF[ri].filter((i) => vis[i]).length;
+{tradHl && !pip ? (() => { const ri = DATA.B[tradHl.b][1]; const W0 = canvasRef.current ? canvasRef.current.clientWidth : 360, H0 = canvasRef.current ? canvasRef.current.clientHeight : 400; const tw = Math.min(230, Math.max(160, W0 - 16)), thh = 66, bot = coarse ? 80 : 44; const left = Math.max(8, Math.min(tradHl.x + (tradHl.up ? -tw / 2 : 14), W0 - tw - 8)); let top = tradHl.up ? tradHl.y - thh - 22 : tradHl.y + 16; if (top < 54) top = tradHl.y + 22; top = Math.max(54, Math.min(top, H0 - thh - bot)); const inView = BOOKS_OF[ri].filter((i) => vis[i]).length;
 return (
 <div role="tooltip" aria-label={"Tradition: " + DATA.R[ri][0]} style={{ position: "absolute", left, top, width: tw, boxSizing: "border-box", padding: "7px 10px", background: theme.bg.elevated, border: "1px solid " + COLORS[ri], borderRadius: 10, boxShadow: "0 6px 18px rgba(0,0,0,0.3)", color: theme.text.primary, fontFamily: font, pointerEvents: tradHl.latch ? "auto" : "none", zIndex: 5 }}>
 <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 14, lineHeight: "19px" }}><span aria-hidden="true" style={{ width: 11, height: 11, borderRadius: 11, flex: "none", background: COLORS[ri] }} /><b style={{ fontWeight: 700, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{DATA.R[ri][0]}</b><span style={{ ...small, flex: "none" }}>{inView}/{BOOKS_OF[ri].length} books</span>{tradHl.latch ? <button onClick={() => setTradHl(null)} aria-label="Clear tradition highlight" style={{ border: "none", background: "transparent", color: theme.text.secondary, fontSize: 16, cursor: "pointer", padding: "0 2px", fontFamily: font }}>×</button> : null}</div>
