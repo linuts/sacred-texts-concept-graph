@@ -197,7 +197,7 @@ const cornerXY = (c: string): { x: number; y: number } => { const m = 12; return
 useEffect(() => {
 const check = () => {
 const el = slotRef.current; if (!el) return;
-const r = el.getBoundingClientRect();
+const r = el.getBoundingClientRect(); if (r.height < 40) return;
 setPip((v) => {
 const next = v ? r.bottom < 140 : r.bottom <= 40;
 if (!next && v) { setPipOff(false); setPipXY(null); }
@@ -344,18 +344,18 @@ if (!cv || !wrap) return;
 let raf = 0; let W = 800, H = 640; let dirty = true; let lastS: unknown = null; let errShown = false;
 const resize = () => {
 try {
-const r = wrap.getBoundingClientRect();
-const vw = window.innerWidth || 1024; setVw(vw);
-const cw = r.width > 0 ? r.width : Math.min(vw - 24, 1200);
+const vw = window.innerWidth || 1024; setVw((prev) => (prev === vw ? prev : vw));
+const cw = wrap.clientWidth > 0 ? wrap.clientWidth : Math.min(vw - 24, 1200);
+const ch = wrap.clientHeight;
 const vh = window.innerHeight || 800;
 const mn = miniRef.current;
-const nW = mn ? Math.max(60, Math.floor(r.width)) : Math.max(260, Math.floor(cw));
-const nH = mn ? Math.max(40, Math.floor(r.height)) : Math.round(nW < 640 ? Math.max(380, Math.min(540, nW * 1.18)) : Math.max(480, Math.min(920, vh * 0.74)));
+const nW = mn ? Math.max(60, Math.floor(cw)) : Math.max(260, Math.floor(cw));
+const nH = mn ? Math.max(40, Math.floor(ch || pipH)) : Math.round(nW < 640 ? Math.max(380, Math.min(540, nW * 1.18)) : Math.max(480, Math.min(920, vh * 0.74)));
 if (!mn) { fullSz.current = { w: nW, h: nH }; setSlotH((h) => (h === nH + 2 ? h : nH + 2)); }
 const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 if (nW === W && nH === H && cv.width === Math.round(nW * dpr) && cv.height === Math.round(nH * dpr)) return;
 W = nW; H = nH; proj.current.H = H;
-cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px";
+cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = "100%"; cv.style.height = H + "px";
 const ctx = cv.getContext("2d"); if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 dirty = true; if (typeof frame === "function") frame();
 } catch (_e) { /* ignore */ }
