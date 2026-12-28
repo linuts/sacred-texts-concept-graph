@@ -350,14 +350,14 @@ const cw = r.width > 0 ? r.width : Math.min(vw - 24, 1200);
 const vh = window.innerHeight || 800;
 const mn = miniRef.current;
 const nW = mn ? Math.max(60, Math.floor(r.width)) : Math.max(260, Math.floor(cw));
-const nH = mn ? Math.max(40, Math.floor(r.height)) : Math.round(nW < 640 ? Math.max(360, Math.min(600, vh * 0.6, nW * 1.35)) : Math.max(480, Math.min(920, vh * 0.74)));
+const nH = mn ? Math.max(40, Math.floor(r.height)) : Math.round(nW < 640 ? Math.max(380, Math.min(540, nW * 1.18)) : Math.max(480, Math.min(920, vh * 0.74)));
 if (!mn) { fullSz.current = { w: nW, h: nH }; setSlotH((h) => (h === nH + 2 ? h : nH + 2)); }
 const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 if (nW === W && nH === H && cv.width === Math.round(nW * dpr) && cv.height === Math.round(nH * dpr)) return;
 W = nW; H = nH; proj.current.H = H;
 cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px";
 const ctx = cv.getContext("2d"); if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-dirty = true;
+dirty = true; if (typeof frame === "function") frame();
 } catch (_e) { /* ignore */ }
 };
 W = 0; H = 0; resize();
@@ -406,7 +406,7 @@ const y2 = dy * cpp - z1 * sp, z2 = dy * sp + z1 * cpp;
 const depth = z2 + c.dist; const k = f / Math.max(depth, 20);
 return [W / 2 + x1 * k, H / 2 - y2 * k, depth, k];
 };
-ctx.fillStyle = th.bg.base; ctx.fillRect(0, 0, W, H);
+ctx.globalAlpha = 1; ctx.fillStyle = th.bg.base; ctx.fillRect(0, 0, W, H);
 const bp = cp0.books.map((p) => P(p)); proj.current.books = bp;
 const hp = cp0.hubs.map((p) => P(p)); proj.current.hubs = hp;
 if (s.shown.length === 0) return;
