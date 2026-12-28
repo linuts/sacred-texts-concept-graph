@@ -337,16 +337,17 @@ const zoom = (f: number) => { tgt.current.dist = Math.min(2600, Math.max(140, tg
 useEffect(() => {
 const cv = cvEl; const wrap = wrapEl;
 if (!cv || !wrap) return;
-let raf = 0; let W = 800, H = 640; let dirty = true; let lastS: unknown = null; let errShown = false;
+let raf = 0; let W = 0, H = 0; let lastCW = -1; let lastMn = false; let dirty = true; let lastS: unknown = null; let errShown = false;
 const resize = () => {
 try {
 const vw = window.innerWidth || 1024; setVw((prev) => (prev === vw ? prev : vw));
 const cw = wrap.clientWidth > 0 ? wrap.clientWidth : Math.min(vw - 24, 1200);
 const ch = wrap.clientHeight;
-const vh = window.innerHeight || 800;
 const mn = miniRef.current;
+if (W > 0 && mn === lastMn && Math.abs(cw - lastCW) <= 1) return;
+lastCW = cw; lastMn = mn;
 const nW = mn ? Math.max(60, Math.floor(cw)) : Math.max(260, Math.floor(cw));
-const nH = mn ? Math.max(40, Math.floor(ch || pipH)) : Math.round(nW < 640 ? Math.max(380, Math.min(540, nW * 1.18)) : Math.max(480, Math.min(920, vh * 0.74)));
+const nH = mn ? Math.max(40, Math.floor(ch || pipH)) : Math.round(nW < 640 ? Math.max(380, Math.min(520, nW * 1.15)) : Math.max(500, Math.min(760, nW * 0.62)));
 if (!mn) { fullSz.current = { w: nW, h: nH }; setSlotH((h) => (h === nH + 2 ? h : nH + 2)); }
 const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 if (nW === W && nH === H && cv.width === Math.round(nW * dpr) && cv.height === Math.round(nH * dpr)) return;
@@ -1199,8 +1200,8 @@ const step = (n: string, title: string, body: string): ReactNode => (
 </div>
 );
 return (
-<div role="dialog" aria-modal="true" aria-label="Welcome guide" onClick={closeGuide} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", padding: narrow ? "12px" : "24px 16px", overflow: "hidden", overscrollBehavior: "contain" }}>
-<div ref={guideRef} onClick={(e: { stopPropagation: () => void }) => e.stopPropagation()} style={{ width: "100%", maxWidth: 540, maxHeight: "82dvh", overflowY: "auto", overscrollBehavior: "contain", background: theme.bg.elevated, color: theme.text.primary, border: "1px solid " + theme.border.default, borderRadius: 16, padding: narrow ? "16px 16px 14px" : "20px 22px 16px", fontFamily: font, boxShadow: "0 20px 60px rgba(0,0,0,0.35)" }}>
+<div role="dialog" aria-modal="true" aria-label="Welcome guide" onClick={closeGuide} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: narrow ? "12px" : "28px 16px", overflowY: "auto" }}>
+<div ref={guideRef} onClick={(e: { stopPropagation: () => void }) => e.stopPropagation()} style={{ width: "100%", maxWidth: 540, background: theme.bg.elevated, color: theme.text.primary, border: "1px solid " + theme.border.default, borderRadius: 16, padding: narrow ? "16px 16px 14px" : "20px 22px 16px", fontFamily: font, boxShadow: "0 20px 60px rgba(0,0,0,0.35)" }}>
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
 <div style={{ fontSize: 20, lineHeight: "26px", fontWeight: 600 }}>A 3D map of the world's sacred texts</div>
 <button onClick={closeGuide} aria-label="Close guide" style={{ border: "none", background: "transparent", color: theme.text.secondary, fontSize: 22, cursor: "pointer", lineHeight: 1, padding: 2, minWidth: TGT, minHeight: TGT }}>×</button>
