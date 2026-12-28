@@ -1065,7 +1065,7 @@ return (
 <div style={card}>
 <div style={h3}>Top themes in your selection</div>
 <div style={{ ...small, marginBottom: 6 }}>Approximate number of passages in view that mention each theme. Tap a bar to reorganize the 3D view around that theme.</div>
-{s.topThemes.map(([ci, v]) => bar(DATA.C[ci][0], v, maxT, theme.dataviz.categorical[0], "tt" + ci, "≈" + Math.round(v).toLocaleString(), () => selectConcept(ci)))}
+{s.topThemes.length ? s.topThemes.map(([ci, v]) => bar(DATA.C[ci][0], v, maxT, theme.dataviz.categorical[0], "tt" + ci, "≈" + Math.round(v).toLocaleString(), () => selectConcept(ci))) : <div style={small}>Select a tradition to see top themes.</div>}
 </div>
 </div>
 </div>
@@ -1365,7 +1365,7 @@ const methodPanel = (
 const detailsTab: [string, string][] = insp && view !== "desk" ? [["details", "Details"]] : [];
 const workTabs: [string, string][] = [["overview", "Overview"], ["bridges", "Bridges & passages"], ...detailsTab];
 const allTabs: [string, string][] = [["overview", "Overview"], ["bridges", "Bridges & passages"], ...detailsTab];
-const panelFor = (t: string): ReactNode => t === "traditions" ? traditionsPanel : t === "filters" ? filtersPanel : t === "details" ? (insp || dashboard()) : t === "overview" ? <div>{dashboard()}{view === "stack" ? <div ref={tradRef} style={{ marginTop: 24, scrollMarginTop: 72 }}>{traditionsPanel}</div> : navRow([["Explore bridges & passages →", "bridges"]], "no")}</div> : t === "bridges" ? bridgesCard() : t === "method" ? methodPanel : dashboard();
+const panelFor = (t: string): ReactNode => t === "traditions" ? traditionsPanel : t === "filters" ? filtersPanel : t === "details" ? (insp || dashboard()) : t === "overview" ? <div>{view === "stack" ? <div ref={tradRef} style={{ marginBottom: 24, scrollMarginTop: 72 }}>{traditionsPanel}</div> : null}{dashboard()}{view === "stack" ? null : navRow([["Explore bridges & passages →", "bridges"]], "no")}</div> : t === "bridges" ? bridgesCard() : t === "method" ? methodPanel : dashboard();
 const curWork = workTabs.some((x) => x[0] === workTab) ? workTab : "overview";
 const curAll = view === "stack" ? (allTabs.some((x) => x[0] === workTab) ? workTab : "overview") : curWork;
 const railNode = (
