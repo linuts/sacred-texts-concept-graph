@@ -1,0 +1,5 @@
+# Direct Python dependencies of the pipeline (pipeline/*.py).
+# Everything else used (json, re, sqlite3, pickle, urllib, multiprocessing, ...) is in the standard library.
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.3

@@ -1,0 +1,1172 @@
+{
+  "_readme": ["Cross-tradition alias lookup table for the Sacred Texts Concept Graph. Hand-editable.", "Each group maps different names for the same figure, divine role, realm, idea or practice to one canonical token (the group id).", "aliases: keys are tradition names exactly as in passages.csv (\"*\" = any tradition); values are surface forms found in English translations.", "Matching is case-insensitive whole-word/phrase matching, EXCEPT terms listed in 'exact' (matched case-sensitively, e.g. Ra, Li, Ka, Om).", "Terms listed in 'scoped_only' are ambiguous in general English and only count inside the traditions whose list contains them.", "weight (default 1.0) scales how strongly the canonical token counts in the semantic vectors.", "Used ONLY to build the semantic (TF-IDF + SVD) vectors: matched passages get the token ALIAS_<ID> appended. Passage text shown in the DB, CSV and Page is never changed.", "Edit, then re-run: venv-sg/bin/python build.py && venv-sg/bin/python layout.py && venv-sg/bin/python context.py"],
+  "version": 1,
+  "groups": {
+    "FIG_JESUS": {
+      "label": "Jesus / Isa / the Messiah",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Jesus", "Jesus Christ", "Christ", "Messiah", "Son of Man", "Lamb of God", "Son of David", "the Nazarene", "Emmanuel", "Immanuel", "Saviour", "Savior", "Redeemer", "the Logos made flesh"],
+        "Islam": ["Isa", "Isa son of Maryam", "Messiah son of Mary", "Al-Masih"],
+        "Sufism": ["Isa", "Jesus son of Mary"],
+        "Judaism": ["Yeshu"],
+        "Early Christian Apocrypha & Apostolic Fathers": ["Yeshua", "the Lord Jesus"],
+        "Mandaeism": ["Yishu Mshiha"],
+        "Urantia Movement": ["Michael of Nebadon", "Jesus of Nazareth", "Joshua ben Joseph"],
+        "Faithism (Oahspe)": ["Joshu"],
+        "Christian Science": ["Christ Jesus", "the Christ"],
+        "Theosophy": ["Christos"],
+        "Gnosticism": ["the Living Jesus", "the Saviour"]
+      },
+      "exact": ["Isa", "Yeshu", "Joshu", "Christos"],
+      "scoped_only": ["Isa", "Joshu"]
+    },
+    "FIG_MOSES": {
+      "label": "Moses / Musa",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Moses", "Moshe", "the lawgiver"],
+        "Islam": ["Musa"],
+        "Sufism": ["Musa"],
+        "Bahá'í": ["Moses"]
+      },
+      "exact": ["Musa"]
+    },
+    "FIG_ABRAHAM": {
+      "label": "Abraham / Ibrahim",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Abraham", "Abram", "Avraham", "friend of God", "father of nations"],
+        "Islam": ["Ibrahim", "Khalil Allah"],
+        "Sufism": ["Ibrahim"]
+      }
+    },
+    "FIG_MARY": {
+      "label": "Mary / Maryam",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Mary", "Virgin Mary", "the Virgin", "mother of Jesus", "Mother of God", "Theotokos", "Blessed Virgin"],
+        "Islam": ["Maryam", "Mariam"],
+        "Early Christian Apocrypha & Apostolic Fathers": ["Mariamne"]
+      }
+    },
+    "FIG_MARY_MAGDALENE": {
+      "label": "Mary Magdalene",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Mary Magdalene", "Magdalene", "Mary of Magdala", "Mariamne"],
+        "Gnosticism": ["Mary Magdalene", "Mariham"]
+      }
+    },
+    "FIG_PETER": {
+      "label": "Peter / Cephas",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Simon Peter", "Peter", "Cephas", "Simon son of Jonas"]
+      },
+      "exact": ["Peter"]
+    },
+    "FIG_JOHN_BAPTIST": {
+      "label": "John the Baptist / Yahya",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["John the Baptist", "John the Baptizer", "the Baptist"],
+        "Islam": ["Yahya"],
+        "Mandaeism": ["Yahia", "Yuhana", "Yohana", "John son of Zakhria"]
+      }
+    },
+    "FIG_FLOOD_HERO": {
+      "label": "Flood hero (Noah, Utnapishtim, Manu, Deucalion)",
+      "category": "figure",
+      "weight": 1.3,
+      "aliases": {
+        "*": ["Noah", "Noe"],
+        "Islam": ["Nuh"],
+        "Mesopotamian Religion": ["Utnapishtim", "Ut-napishtim", "Atrahasis", "Ziusudra", "Xisuthrus"],
+        "Hinduism": ["Manu Vaivasvata", "Satyavrata"],
+        "Ancient Greek Religion": ["Deucalion", "Pyrrha"],
+        "Hawaiian Religion": ["Nuu", "Nu'u"],
+        "Faithism (Oahspe)": ["Guatama", "Zarathustra of the flood"],
+        "Maya Religion": ["the flood of the wooden men"]
+      },
+      "exact": ["Nuh", "Nuu"],
+      "scoped_only": ["Nuu", "Guatama", "Zarathustra of the flood"]
+    },
+    "FIG_SOLOMON": {
+      "label": "Solomon / Sulaiman",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Solomon", "Shlomo", "son of David, king in Jerusalem"],
+        "Islam": ["Sulaiman", "Suleiman", "Sulayman"],
+        "Sufism": ["Sulaiman", "Solomon"],
+        "Second Temple Judaism": ["Solomon"]
+      }
+    },
+    "FIG_DAVID": {
+      "label": "David / Dawud",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["David", "the sweet psalmist of Israel"],
+        "Islam": ["Dawud", "Daud"]
+      }
+    },
+    "FIG_ADAM": {
+      "label": "Adam / First Man",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Adam", "the first man", "first-created man", "primal man", "Anthropos"],
+        "Islam": ["Adam"],
+        "Kabbalah (Jewish Mysticism)": ["Adam Kadmon", "Adam Qadmon", "the heavenly Adam"],
+        "Zoroastrianism": ["Gayomard", "Gayomart", "Gaya Maretan"],
+        "Norse Religion": ["Ask and Embla", "Askr"],
+        "Hinduism": ["Purusha", "Manu"],
+        "Gnosticism": ["Adamas", "the perfect Man"],
+        "Faithism (Oahspe)": ["Asu"],
+        "Mandaeism": ["Adam Kasia"]
+      },
+      "exact": ["Manu", "Asu"],
+      "scoped_only": ["Manu", "Purusha", "Asu"]
+    },
+    "FIG_EVE": {
+      "label": "Eve / Hawwa",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Eve", "Hawwa", "mother of all living", "Chavah"],
+        "Gnosticism": ["Zoe", "the spiritual woman"],
+        "Norse Religion": ["Embla"],
+        "Ancient Greek Religion": ["Pandora"]
+      },
+      "exact": ["Eve", "Zoe"]
+    },
+    "FIG_ELIJAH": {
+      "label": "Elijah / Ilyas",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Elijah", "Elias", "Eliyahu", "the Tishbite"],
+        "Islam": ["Ilyas"]
+      }
+    },
+    "FIG_ENOCH": {
+      "label": "Enoch / Idris / Hermes",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Enoch", "Henoch", "Metatron"],
+        "Islam": ["Idris"],
+        "Hermeticism": ["Hermes Trismegistus", "Thrice-Greatest Hermes"],
+        "Ethiopian Orthodox Christianity": ["Enoch"]
+      }
+    },
+    "FIG_JOSEPH": {
+      "label": "Joseph / Yusuf",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Joseph son of Jacob"],
+        "Islam": ["Yusuf", "Joseph"],
+        "Sufism": ["Yusuf", "Joseph"]
+      }
+    },
+    "FIG_GABRIEL": {
+      "label": "Gabriel / Jibril",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "*": ["Gabriel", "the angel Gabriel", "Holy Spirit (Ruh al-Qudus)"],
+        "Islam": ["Jibril", "Jibreel", "the trustworthy spirit", "Ruh al-Amin"],
+        "Sufism": ["Jibrail", "Gabriel"],
+        "Ethiopian Orthodox Christianity": ["Gabriel"]
+      }
+    },
+    "FIG_ZARATHUSHTRA": {
+      "label": "Zarathushtra / Zoroaster",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Zoroastrianism": ["Zarathushtra", "Zarathustra", "Zoroaster", "Spitama", "Zartosht"],
+        "*": ["Zoroaster"],
+        "Faithism (Oahspe)": ["Zarathustra"]
+      }
+    },
+    "FIG_BUDDHA": {
+      "label": "The Buddha / Tathagata",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Buddhism": ["Buddha", "the Buddha", "Tathagata", "Tathâgata", "Gotama", "Gautama", "Siddhattha", "Siddhartha", "Sakyamuni", "Shakyamuni", "the Blessed One", "the Exalted One", "the Perfect One", "the Lord Buddha"],
+        "*": ["Buddha"],
+        "Theosophy": ["Lord Buddha", "Gautama"],
+        "Hinduism": ["Buddha"]
+      },
+      "scoped_only": ["the Blessed One", "the Exalted One", "the Perfect One"]
+    },
+    "FIG_MAHAVIRA": {
+      "label": "Mahavira / the Tirthankara",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Jainism": ["Mahavira", "Mahâvîra", "Vardhamana", "the Venerable Ascetic", "Nataputta", "Jina", "Tirthankara", "Tîrthakara", "Arhat"]
+      },
+      "scoped_only": ["Jina", "Arhat", "the Venerable Ascetic"]
+    },
+    "FIG_KRISHNA": {
+      "label": "Krishna / Vishnu's avatar",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Hinduism": ["Krishna", "Krishṇa", "Vasudeva", "Vâsudeva", "Kesava", "Keshava", "Hari", "Madhava", "Govinda", "Janardana", "the Blessed Lord", "the Holy One"],
+        "Sikhism": ["Hari", "Gobind", "Gobinda", "Murari"]
+      },
+      "scoped_only": ["Hari", "the Blessed Lord", "the Holy One"]
+    },
+    "FIG_RAMA": {
+      "label": "Rama",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Hinduism": ["Rama", "Râma", "Ramachandra"],
+        "Sikhism": ["Ram", "Raam", "Rama"]
+      },
+      "exact": ["Rama", "Ram", "Raam"],
+      "scoped_only": ["Ram", "Raam", "Rama"]
+    },
+    "FIG_MUHAMMAD": {
+      "label": "Muhammad / the Messenger",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Islam": ["Muhammad", "Mohammed", "the Prophet", "Allah's Messenger", "Messenger of Allah", "Ahmad", "the Seal of the Prophets"],
+        "Sufism": ["Mustafa", "Ahmad", "the Prophet", "Muhammad"],
+        "Bahá'í": ["Muhammad", "the Apostle of God"],
+        "*": ["Muhammad", "Mohammed", "Mahomet"]
+      },
+      "scoped_only": ["the Prophet", "Ahmad", "Mustafa"]
+    },
+    "FIG_GURU_NANAK": {
+      "label": "Guru Nanak & the Sikh Gurus",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Sikhism": ["Guru Nanak", "Nanak", "the True Guru", "Satguru", "Sat Guru", "First Mehl", "Fourth Mehl", "Fifth Mehl"]
+      }
+    },
+    "FIG_LAOZI": {
+      "label": "Laozi / the Old Master",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Taoism": ["Lao-tse", "Lao-tzu", "Laozi", "Lao Tan", "Lao Dan", "the Old Master", "Lao Kun"],
+        "*": ["Lao-tze", "Lao Tzu"]
+      }
+    },
+    "FIG_CONFUCIUS": {
+      "label": "Confucius / the Master",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Confucianism": ["Confucius", "K'ung", "Kongzi", "Chung-ni", "Zhongni", "The Master said", "the Master"],
+        "Taoism": ["Confucius", "Kung-ze", "Khung-ze", "Kung Kiu", "Chung-ni"]
+      },
+      "scoped_only": ["the Master", "The Master said"]
+    },
+    "FIG_MENCIUS": {
+      "label": "Mencius",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Confucianism": ["Mencius", "Mang-tsze", "Mengzi"]
+      }
+    },
+    "FIG_HERMES": {
+      "label": "Hermes Trismegistus / Thoth",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Hermeticism": ["Hermes", "Trismegistus", "Thrice-Greatest", "Poimandres", "Pymander", "Tat", "Asclepius"],
+        "Ancient Egyptian Religion": ["Thoth", "Tehuti", "Djehuty", "lord of divine words"],
+        "New Thought": ["Hermes Trismegistus", "the Kybalion"],
+        "Ancient Greek Religion": ["Hermes", "Argeiphontes"]
+      },
+      "exact": ["Tat"],
+      "scoped_only": ["Tat"]
+    },
+    "FIG_BAHAULLAH": {
+      "label": "Bahá'u'lláh & the Báb",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Bahá'í": ["Bahá'u'lláh", "Baha'u'llah", "the Báb", "the Bab", "the Blessed Beauty", "Him Whom God shall make manifest", "the Manifestation"]
+      }
+    },
+    "FIG_SOPHIA": {
+      "label": "Sophia / Wisdom personified",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Gnosticism": ["Sophia", "Pistis Sophia", "Achamoth", "Barbelo"],
+        "Catholic & Orthodox Deuterocanon": ["Wisdom"],
+        "Kabbalah (Jewish Mysticism)": ["Chokmah", "Hokhmah", "the Shekinah", "Matronita"],
+        "Theosophy": ["Sophia"]
+      },
+      "exact": ["Wisdom"],
+      "scoped_only": ["Wisdom"]
+    },
+    "FIG_TRICKSTER": {
+      "label": "Trickster & Chaos figures",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Norse Religion": ["Loki", "Loptr"],
+        "Discordianism": ["Eris", "Discordia", "Goddess of Chaos", "Malaclypse", "Greyface"],
+        "Ancient Greek Religion": ["Eris", "Prometheus", "Hermes"],
+        "Hawaiian Religion": ["Maui", "Kamapuaa"],
+        "Ancient Egyptian Religion": ["Set", "Sutekh"],
+        "Maya Religion": ["Vucub-Caquix", "Zipacna"],
+        "Finnic Religion & Myth": ["Lemminkainen", "Hiisi"]
+      },
+      "exact": ["Set"],
+      "scoped_only": ["Set", "Hermes"]
+    },
+    "FIG_CULTURE_HERO": {
+      "label": "Divine hero / Twins / Culture-hero",
+      "category": "figure",
+      "weight": 1,
+      "aliases": {
+        "Maya Religion": ["Hunahpu", "Xbalanque", "Hun-Hunahpu"],
+        "Finnic Religion & Myth": ["Wainamoinen", "Väinämöinen", "Ilmarinen"],
+        "Mesopotamian Religion": ["Gilgamesh", "Enkidu"],
+        "Celtic Religion & Myth": ["Cuchulain", "Lugh", "Finn mac Cumhail"],
+        "Norse Religion": ["Sigurd", "Sigmund", "Helgi"],
+        "Hawaiian Religion": ["Maui", "Kana"],
+        "Ancient Greek Religion": ["Heracles", "Herakles", "Perseus"],
+        "Shinto": ["Susa-no-wo", "Yamato-dake", "Jimmu"]
+      }
+    },
+    "ROLE_SUPREME_DEITY": {
+      "label": "Supreme deity / the One God",
+      "category": "divine-role",
+      "weight": 0.8,
+      "aliases": {
+        "*": ["God", "the Lord", "Lord God", "the Almighty", "the Most High", "Creator", "the One", "Father in heaven", "Heavenly Father", "Allfather", "Great Spirit", "the Absolute"],
+        "Judaism": ["Yahweh", "YHWH", "Jehovah", "Elohim", "Adonai", "HaShem", "the Holy One, blessed be He", "Shekhinah"],
+        "Christianity": ["Jehovah", "the LORD", "God the Father"],
+        "Islam": ["Allah", "Ar-Rahman", "the Lord of the Worlds", "the Beneficent"],
+        "Sufism": ["Allah", "Haqq", "the Real", "the Beloved"],
+        "Zoroastrianism": ["Ahura Mazda", "Ormazd", "Auharmazd", "Mazda"],
+        "Hinduism": ["Brahman", "Ishvara", "Isvara", "Paramatman", "Prajapati", "Purushottama", "Narayana"],
+        "Sikhism": ["Waheguru", "Akal Purakh", "Ik Onkar", "Ek Onkar", "the Creator Lord", "Sat Naam", "Kartaa Purakh"],
+        "Confucianism": ["Shangdi", "Shang-ti", "Tian", "T'ien", "Heaven"],
+        "Taoism": ["Tao", "the Dao", "Heaven"],
+        "Ancient Egyptian Religion": ["Ra", "Re", "Aten", "Atum", "Ptah", "Amen", "Amun", "Neb-er-tcher"],
+        "Mesopotamian Religion": ["Anu", "Marduk", "Enlil", "Bel"],
+        "Ancient Greek Religion": ["Zeus", "Father Zeus", "son of Cronos"],
+        "Norse Religion": ["Odin", "Othin", "Allfather", "Valfather"],
+        "Maya Religion": ["Heart of Sky", "Heart of Heaven", "Hurakan", "Tepeu", "Gucumatz", "Creator and Former"],
+        "Hawaiian Religion": ["Kane", "Kāne"],
+        "Finnic Religion & Myth": ["Ukko", "Jumala"],
+        "Celtic Religion & Myth": ["the Dagda", "Dagda"],
+        "Shinto": ["Ame-no-minaka-nushi", "Master-of-the-August-Centre-of-Heaven", "Amaterasu"],
+        "Urantia Movement": ["Universal Father", "Paradise Father", "the I AM", "First Source and Center"],
+        "Faithism (Oahspe)": ["Jehovih", "Ormazd", "the Creator", "the All Person"],
+        "Hermeticism": ["the One", "the All", "Poimandres", "the Good", "Father of All"],
+        "Neoplatonism": ["the One", "the Good", "the First"],
+        "Chaldean Oracles (Theurgy)": ["the Paternal Monad", "the Father", "the First Intellect"],
+        "Gnosticism": ["the Invisible Spirit", "the Unknown Father", "the Monad", "Bythos", "the Father of the All"],
+        "Mandaeism": ["the Great Life", "Hayyi Rabbi", "the King of Light", "Mana Rabba"],
+        "Kabbalah (Jewish Mysticism)": ["Ein Sof", "En Sof", "Ain Soph", "the Ancient of Days", "Atika Kadisha"],
+        "Bahá'í": ["God", "the Ancient Beauty", "the Eternal Essence"],
+        "Christian Science": ["Mind", "Divine Mind", "Principle", "Life, Truth, and Love"],
+        "New Thought": ["The All", "the Infinite", "Universal Mind"],
+        "Theosophy": ["the Absolute", "Parabrahm", "the Boundless", "the Eternal Parent"],
+        "Swedenborgianism (New Church)": ["the Lord", "the Divine Human"],
+        "Thelema": ["Nuit", "Hadit", "Ra-Hoor-Khuit"],
+        "Italian Witchcraft (Stregheria)": ["Diana", "Queen of the Witches"],
+        "Heaven's Gate": ["the Kingdom Level Above Human", "the Chief of Chiefs", "the Father"],
+        "Latter-day Saints": ["Heavenly Father", "Elohim", "the Eternal Father"],
+        "Ethiopian Orthodox Christianity": ["the Lord of Spirits", "the Holy Great One"],
+        "Second Temple Judaism": ["the Lord of Spirits", "the Most High", "the Great Glory"],
+        "Catholic & Orthodox Deuterocanon": ["the Most High", "the Lord Almighty"],
+        "Early Christian Apocrypha & Apostolic Fathers": ["the Master", "God the Father"],
+        "Discordianism": ["Eris", "Goddess"],
+        "Jainism": ["the Jina", "the Kevalin"],
+        "Buddhism": ["Dharmakaya", "the Unborn", "the Unconditioned"]
+      },
+      "exact": ["Ra", "Re", "Amen", "Bel", "Tian", "Heaven", "Mind", "Principle", "The All", "the One", "the Good", "Kane", "God", "Goddess"],
+      "scoped_only": ["Ra", "Re", "Amen", "Bel", "Tian", "Heaven", "Mind", "Principle", "The All", "the One", "the Good", "the First", "the Father", "the Master", "the Real", "the Beloved", "Mazda", "Eris", "Goddess", "Diana", "Kane", "Dagda", "Tao", "the Dao", "the Lord", "the Unborn", "Amaterasu"]
+    },
+    "ROLE_MOTHER_GODDESS": {
+      "label": "Great Mother / Queen of Heaven",
+      "category": "divine-role",
+      "weight": 1,
+      "aliases": {
+        "*": ["Great Mother", "Mother Goddess", "Queen of Heaven", "Divine Mother", "Earth Mother"],
+        "Ancient Egyptian Religion": ["Isis", "Hathor", "Nut", "Mut", "Neith"],
+        "Mesopotamian Religion": ["Ishtar", "Inanna", "Ninhursag", "Mami", "Aruru"],
+        "Ancient Greek Religion": ["Gaia", "Gaea", "Rhea", "Demeter", "Hera"],
+        "Hinduism": ["Aditi", "Devi", "Shakti", "Prithivi", "Sarasvati"],
+        "Norse Religion": ["Frigg", "Freyja", "Jord"],
+        "Shinto": ["Izanami", "Amaterasu"],
+        "Hawaiian Religion": ["Papa", "Haumea", "Pele"],
+        "Celtic Religion & Myth": ["Danu", "Dana", "Brigit"],
+        "Italian Witchcraft (Stregheria)": ["Diana", "Aradia", "Queen of Heaven"],
+        "Thelema": ["Nuit", "Babalon"],
+        "Gnosticism": ["Barbelo", "the Mother"],
+        "Kabbalah (Jewish Mysticism)": ["Shekinah", "Binah", "the Supernal Mother"],
+        "Theosophy": ["Mother", "Aditi", "the Eternal Parent"],
+        "Faithism (Oahspe)": ["the Mother"]
+      },
+      "exact": ["Nut", "Mut", "Papa", "Dana", "Mother", "Hera"],
+      "scoped_only": ["Nut", "Mut", "Papa", "Dana", "Mother", "the Mother"]
+    },
+    "ROLE_SKY_STORM_GOD": {
+      "label": "Sky, thunder & storm god",
+      "category": "divine-role",
+      "weight": 1,
+      "aliases": {
+        "Hinduism": ["Indra", "Parjanya", "Rudra", "Maruts"],
+        "Norse Religion": ["Thor", "Thunderer"],
+        "Ancient Greek Religion": ["Zeus", "Cloud-gatherer", "the Thunderer"],
+        "Mesopotamian Religion": ["Adad", "Enlil", "Ninurta"],
+        "Finnic Religion & Myth": ["Ukko"],
+        "Maya Religion": ["Hurakan", "Thunderbolt Hurricane"],
+        "Shinto": ["Susa-no-wo", "Susanoo", "Raijin"],
+        "Hawaiian Religion": ["Kanehekili"],
+        "Celtic Religion & Myth": ["Taranis"],
+        "Judaism": ["the God of thunder"]
+      }
+    },
+    "ROLE_SUN_GOD": {
+      "label": "Sun god / solar deity",
+      "category": "divine-role",
+      "weight": 1,
+      "aliases": {
+        "Ancient Egyptian Religion": ["Ra", "Re", "Khepera", "Khepri", "Horus of the Horizon", "Aten"],
+        "Hinduism": ["Surya", "Savitri", "Savitar", "Vivasvat", "Mitra", "Aditya"],
+        "Zoroastrianism": ["Mithra", "Hvare-khshaeta"],
+        "Shinto": ["Amaterasu", "Heaven-Shining-Great-August-Deity"],
+        "Ancient Greek Religion": ["Helios", "Hyperion", "Phoebus"],
+        "Norse Religion": ["Sol"],
+        "Mesopotamian Religion": ["Shamash", "Utu"],
+        "Thelema": ["Ra-Hoor-Khuit", "Heru-ra-ha"],
+        "Hermeticism": ["the Sun"]
+      },
+      "exact": ["Ra", "Re", "Sol"],
+      "scoped_only": ["Ra", "Re", "Sol", "the Sun"]
+    },
+    "ROLE_DEATH_GOD": {
+      "label": "Lord of the dead / judge of souls",
+      "category": "divine-role",
+      "weight": 1,
+      "aliases": {
+        "Ancient Egyptian Religion": ["Osiris", "Anubis", "Lord of the Duat", "Khenti-Amentiu", "Ammit", "Eater of the Dead"],
+        "Hinduism": ["Yama", "Lord of Death", "Mrityu", "Death"],
+        "Buddhism": ["Yama", "Mara", "King of Death"],
+        "Ancient Greek Religion": ["Hades", "Pluto", "Persephone", "Thanatos"],
+        "Norse Religion": ["Hel", "Hela"],
+        "Mesopotamian Religion": ["Ereshkigal", "Nergal", "Namtar"],
+        "Maya Religion": ["One Death", "Seven Death", "Lords of Xibalba", "Hun-Came", "Vucub-Came"],
+        "Finnic Religion & Myth": ["Tuoni", "Tuonetar", "Mana"],
+        "Shinto": ["Izanami", "Great Deity of Hades"],
+        "Zoroastrianism": ["Astovidad", "Vizaresha", "Rashnu"],
+        "Islam": ["Angel of Death", "Malak al-Maut", "Azrael"],
+        "*": ["Angel of Death", "King of Terrors"]
+      },
+      "exact": ["Death", "Hel", "Mana"],
+      "scoped_only": ["Death", "Hel", "Mana", "Mara"]
+    },
+    "ROLE_AVATAR_PROPHET": {
+      "label": "Founder, avatar, prophet or enlightened teacher",
+      "category": "divine-role",
+      "weight": 0.6,
+      "aliases": {
+        "*": ["prophet", "messenger", "apostle", "avatar", "incarnation", "the Teacher", "the Enlightened One", "Manifestation of God", "World Teacher"],
+        "Buddhism": ["Buddha", "Tathagata", "Bodhisattva", "Arahant"],
+        "Hinduism": ["Krishna", "Rama", "avatara", "Vishnu incarnate", "rishi"],
+        "Zoroastrianism": ["Zarathushtra", "Zoroaster", "Saoshyant"],
+        "Islam": ["Muhammad", "Rasul", "Nabi"],
+        "Jainism": ["Mahavira", "Tirthankara", "Jina"],
+        "Sikhism": ["Guru Nanak", "the True Guru", "Satguru"],
+        "Taoism": ["Laozi", "Lao-tse", "the sage"],
+        "Confucianism": ["Confucius", "the sage", "the superior man"],
+        "Hermeticism": ["Hermes Trismegistus"],
+        "Bahá'í": ["Bahá'u'lláh", "the Báb", "Manifestation"],
+        "Mandaeism": ["Manda d-Hayyi", "Hibil Ziwa"],
+        "Faithism (Oahspe)": ["Zarathustra", "Capilya", "Moses", "Chine", "Brahma", "Abraham", "Eawahtah"],
+        "Heaven's Gate": ["Do", "Ti", "Older Member", "Representative"],
+        "Theosophy": ["Mahatmas", "Masters", "Adepts"],
+        "Thelema": ["the Beast", "Ankh-af-na-khonsu"],
+        "Urantia Movement": ["Michael", "Machiventa Melchizedek", "Melchizedek"],
+        "Latter-day Saints": ["Nephi", "Lehi", "Alma", "Mormon", "Moroni"]
+      },
+      "exact": ["Do", "Ti", "Chine", "Alma"],
+      "scoped_only": ["Do", "Ti", "Chine", "the sage", "Masters", "Michael", "Alma", "Mormon", "Moroni"]
+    },
+    "ROLE_ADVERSARY": {
+      "label": "Adversary / cosmic enemy / deceiver",
+      "category": "divine-role",
+      "weight": 1.2,
+      "aliases": {
+        "*": ["Satan", "the Devil", "Lucifer", "the Adversary", "the Evil One", "the Tempter", "the serpent", "Beelzebub", "Belial", "the Accuser", "Antichrist"],
+        "Islam": ["Shaytan", "Shaitan", "Iblis", "the accursed devil"],
+        "Sufism": ["Iblis", "the carnal soul"],
+        "Zoroastrianism": ["Angra Mainyu", "Ahriman", "Aharman", "the Evil Spirit", "Druj", "the Lie", "Aeshma"],
+        "Buddhism": ["Mara", "the Evil One", "Namuci"],
+        "Ancient Egyptian Religion": ["Apophis", "Apep", "Set", "the serpent fiend"],
+        "Mesopotamian Religion": ["Tiamat", "Kingu", "Humbaba"],
+        "Judaism": ["Leviathan", "the evil inclination", "yetzer hara"],
+        "Kabbalah (Jewish Mysticism)": ["Samael", "the Other Side", "Sitra Achra", "the Serpent"],
+        "Second Temple Judaism": ["Azazel", "Semjaza", "Mastema", "Belial"],
+        "Ethiopian Orthodox Christianity": ["Azazel", "Semjaza"],
+        "Gnosticism": ["Archon", "Archons", "Demiurge", "Yaldabaoth", "Ialdabaoth", "Saklas", "Samael"],
+        "Mandaeism": ["Ruha", "Ur", "the King of Darkness", "Ptahil"],
+        "Hinduism": ["Vritra", "asura", "Ravana", "Kali the demon"],
+        "Norse Religion": ["Loki", "Fenrir", "Surt", "Jormungandr", "Midgard Serpent"],
+        "Maya Religion": ["Lords of Xibalba", "Vucub-Caquix"],
+        "Faithism (Oahspe)": ["Satan", "drujas", "false Lords"],
+        "Christian Science": ["mortal mind", "animal magnetism", "error"],
+        "Heaven's Gate": ["Luciferians", "the Luciferians"],
+        "Theosophy": ["the dark powers", "Lords of the Dark Face"],
+        "Discordianism": ["Greyface", "the Curse of Greyface"]
+      },
+      "exact": ["Set", "Ur", "Ruha", "error"],
+      "scoped_only": ["Set", "Ur", "error", "mortal mind", "the serpent", "the Serpent"]
+    },
+    "ROLE_CELESTIAL": {
+      "label": "Angels & celestial beings",
+      "category": "divine-role",
+      "weight": 1,
+      "aliases": {
+        "*": ["angel", "angels", "archangel", "seraphim", "cherubim", "heavenly host", "watchers", "the holy ones"],
+        "Islam": ["malaikah", "malaika", "the angels"],
+        "Zoroastrianism": ["Amesha Spentas", "Amshaspands", "Yazatas", "Izeds", "Fravashis", "Vohu Manah", "Sraosha"],
+        "Hinduism": ["devas", "gandharvas", "apsaras", "Maruts"],
+        "Buddhism": ["devas", "bodhisattvas", "gods of the Thirty-Three", "Brahma Sahampati"],
+        "Norse Religion": ["valkyries", "Valkyrie"],
+        "Shinto": ["kami", "Heavenly Deities"],
+        "Gnosticism": ["aeons", "luminaries", "Autogenes"],
+        "Mandaeism": ["uthras", "Uthra", "Hibil", "Manda d-Hayyi"],
+        "Kabbalah (Jewish Mysticism)": ["Metatron", "Sandalphon", "hayoth", "ofanim"],
+        "Ethiopian Orthodox Christianity": ["Watchers", "the holy angels"],
+        "Faithism (Oahspe)": ["angels", "etherean", "Gods and Lords", "ashars"],
+        "Urantia Movement": ["seraphim", "Melchizedeks", "Solitary Messengers", "Thought Adjuster", "midwayers"],
+        "Theosophy": ["Dhyan Chohans", "Planetary Spirits", "Lipika"],
+        "Swedenborgianism (New Church)": ["angels", "spirits"],
+        "Heaven's Gate": ["Next Level", "members of the Kingdom Level Above Human"],
+        "Hawaiian Religion": ["aumakua", "akua"],
+        "Celtic Religion & Myth": ["the Sidhe", "Tuatha De Danann"]
+      }
+    },
+    "CONCEPT_COSMIC_ORDER": {
+      "label": "Cosmic order / sacred law / Way",
+      "category": "concept",
+      "weight": 1.3,
+      "aliases": {
+        "*": ["cosmic order", "natural law", "the Way", "divine order", "the law of the universe"],
+        "Hinduism": ["Dharma", "Rta", "Rita", "Sanatana Dharma", "dharma"],
+        "Buddhism": ["Dhamma", "Dharma", "the Law"],
+        "Jainism": ["Dharma", "the Law"],
+        "Taoism": ["Tao", "Dao", "the Way", "Te", "wu wei"],
+        "Confucianism": ["Li", "the rules of propriety", "the Mean", "the Way of Heaven", "Mandate of Heaven"],
+        "Ancient Egyptian Religion": ["Maat", "Ma'at", "Truth and Right"],
+        "Zoroastrianism": ["Asha", "Asha Vahishta", "Arta", "Ardibahisht"],
+        "Judaism": ["Torah", "Halakha", "the Law"],
+        "Islam": ["Sharia", "Shari'ah", "Sunnah", "the Straight Path", "Sirat al-Mustaqim"],
+        "Sikhism": ["Hukam", "Hukam of the Lord", "the Lord's Will"],
+        "Hermeticism": ["Logos", "Necessity", "Fate", "the Law of Correspondence"],
+        "New Thought": ["the Principle of Correspondence", "the Principle of Rhythm", "the Law of Cause and Effect", "Hermetic Principles"],
+        "Neoplatonism": ["Logos", "the Reason-Principle"],
+        "Ancient Greek Religion": ["Themis", "Dike", "Moira"],
+        "Norse Religion": ["Wyrd", "Norns", "Orlog"],
+        "Shinto": ["kami no michi", "the Way of the Gods"],
+        "Thelema": ["Do what thou wilt", "Will", "the Law of Thelema"],
+        "Discordianism": ["the Law of Fives", "Aneristic order", "Eristic disorder"],
+        "Faithism (Oahspe)": ["the Faith", "Jehovih's laws"]
+      },
+      "exact": ["Li", "Te", "Will", "Dharma", "Dhamma"],
+      "scoped_only": ["Li", "Te", "the Law", "Will", "Fate", "Necessity", "the Mean"]
+    },
+    "CONCEPT_LOGOS_WORD": {
+      "label": "Divine Word / creative utterance",
+      "category": "concept",
+      "weight": 1.3,
+      "aliases": {
+        "*": ["the Word", "the Logos", "Word of God", "creative word", "Divine Word"],
+        "Hinduism": ["Vac", "Vak", "Vâk", "Om", "Aum", "Shabda Brahman", "sacred syllable"],
+        "Sikhism": ["Shabad", "Sabad", "the Word of the Shabad", "Gurbani", "Naam"],
+        "Islam": ["Kalimah", "Be, and it is", "Kun"],
+        "Ancient Egyptian Religion": ["Hu", "words of power", "hekau", "the Word of Ptah"],
+        "Hermeticism": ["Logos", "the Word of the Mind", "the Son of God"],
+        "Kabbalah (Jewish Mysticism)": ["Memra", "the Ten Utterances", "the letters"],
+        "Judaism": ["Memra", "ten utterances"],
+        "Gnosticism": ["Logos", "the Word"],
+        "Maya Religion": ["the word came", "they spoke, and"],
+        "Urantia Movement": ["the Word", "Eternal Son"],
+        "Theosophy": ["the Verbum", "Logos", "Fohat"]
+      },
+      "exact": ["Om", "Aum", "Hu", "Kun", "Naam"],
+      "scoped_only": ["Om", "Aum", "Hu", "Kun", "Naam", "Fohat"]
+    },
+    "CONCEPT_SOUL": {
+      "label": "Soul / self / spirit",
+      "category": "concept",
+      "weight": 1.2,
+      "aliases": {
+        "*": ["soul", "the self", "inner self", "spirit", "psyche", "the immortal part"],
+        "Hinduism": ["Atman", "atma", "jiva", "jivatman", "purusha", "the Self", "inner Self", "Antaryamin"],
+        "Jainism": ["jiva", "soul", "the self"],
+        "Buddhism": ["self", "atta", "no-self", "anatta", "not-self", "personality", "the five aggregates", "khandhas", "skandhas"],
+        "Judaism": ["nephesh", "ruach", "neshamah"],
+        "Kabbalah (Jewish Mysticism)": ["nefesh", "ruach", "neshamah", "chayah", "yechidah"],
+        "Islam": ["nafs", "ruh"],
+        "Sufism": ["nafs", "ruh", "the carnal soul", "the heart", "qalb"],
+        "Ancient Egyptian Religion": ["ba", "ka", "akh", "khu", "ab", "sahu", "khaibit", "ren"],
+        "Zoroastrianism": ["fravashi", "urvan", "daena"],
+        "Ancient Greek Religion": ["psyche", "thymos", "shade"],
+        "Neoplatonism": ["Soul", "the All-Soul", "Psyche"],
+        "Hermeticism": ["soul", "nous", "Mind"],
+        "Gnosticism": ["spark", "the divine spark", "pneuma", "spirit"],
+        "Mandaeism": ["nishimta", "mana"],
+        "Taoism": ["hun", "po", "the spirit"],
+        "Confucianism": ["the mind", "the nature", "human nature"],
+        "Urantia Movement": ["Thought Adjuster", "soul", "morontia self"],
+        "Christian Science": ["Soul", "spiritual man"],
+        "Theosophy": ["Monad", "Higher Ego", "Buddhi-Manas", "Atma-Buddhi"],
+        "Heaven's Gate": ["soul", "the vehicle", "next-level body"],
+        "Norse Religion": ["hamingja", "fylgja"],
+        "Finnic Religion & Myth": ["luonto", "henki"]
+      },
+      "exact": ["ba", "ka", "akh", "ab", "ren", "hun", "po", "Mind", "Soul", "mana"],
+      "scoped_only": ["ba", "ka", "akh", "ab", "ren", "hun", "po", "Mind", "the heart", "the nature", "mana", "the vehicle", "personality"]
+    },
+    "CONCEPT_NO_SELF_IMPERMANENCE": {
+      "label": "No-self / impermanence / emptiness",
+      "category": "concept",
+      "weight": 1.4,
+      "aliases": {
+        "*": ["impermanence", "impermanent", "transient", "not-self", "no-self", "emptiness", "void"],
+        "Buddhism": ["anatta", "anatman", "anicca", "anitya", "sunyata", "shunyata", "dukkha", "the aggregates", "conditioned things", "compound things", "all is void", "dependent origination", "pratitya-samutpada"],
+        "Hinduism": ["maya", "nama-rupa"],
+        "Taoism": ["wu", "non-being", "emptiness"],
+        "Judaism": ["vanity of vanities", "hevel"],
+        "Christian Science": ["matter is unreal", "the unreality of matter", "mortal mind"],
+        "Sufism": ["fana", "passing away"]
+      },
+      "exact": ["wu"],
+      "scoped_only": ["wu", "void"]
+    },
+    "CONCEPT_ULTIMATE_LIBERATION": {
+      "label": "Liberation / salvation / final release",
+      "category": "concept",
+      "weight": 1.2,
+      "aliases": {
+        "*": ["salvation", "liberation", "redemption", "deliverance", "release", "the other shore", "eternal rest"],
+        "Hinduism": ["moksha", "mukti", "kaivalya", "Brahma-nirvana", "release from samsara"],
+        "Buddhism": ["nirvana", "nibbana", "parinirvana", "the deathless", "the further shore", "extinction of craving"],
+        "Jainism": ["moksha", "kevala", "siddha", "liberation of the soul", "final emancipation"],
+        "Sikhism": ["mukti", "jivan mukti", "sach khand", "merging with the Lord"],
+        "Sufism": ["fana", "baqa", "union"],
+        "Gnosticism": ["gnosis", "the ascent", "return to the Pleroma", "rest"],
+        "Mandaeism": ["masiqta", "ascent of the soul"],
+        "Hermeticism": ["rebirth", "the Way Up", "deification"],
+        "Neoplatonism": ["the flight of the alone to the Alone", "return to the One", "ascent"],
+        "Theosophy": ["Nirvana", "Paranirvana"],
+        "Heaven's Gate": ["graduation", "the Level Above Human"]
+      },
+      "exact": ["rest", "release"],
+      "scoped_only": ["rest", "release", "union", "rebirth", "ascent"]
+    },
+    "CONCEPT_KARMA_RECOMPENSE": {
+      "label": "Karma / recompense / sowing and reaping",
+      "category": "concept",
+      "weight": 1.3,
+      "aliases": {
+        "*": ["karma", "recompense", "retribution", "reward and punishment", "reap what he sows", "as ye sow", "according to his deeds", "fruit of actions"],
+        "Hinduism": ["karma", "karmic", "fruit of action", "the fruits of works"],
+        "Buddhism": ["kamma", "karma", "result of deeds", "vipaka"],
+        "Jainism": ["karma", "karmic matter", "influx of karma", "asrava", "bondage of karma"],
+        "Sikhism": ["karma", "the record of deeds", "as you plant, so shall you harvest"],
+        "Islam": ["what they earned", "the record of deeds", "weighed in the balance", "requital"],
+        "Zoroastrianism": ["good thoughts, good words, good deeds", "the account"],
+        "New Thought": ["the Law of Cause and Effect", "Causation"],
+        "Theosophy": ["Karma", "Karmic law"]
+      }
+    },
+    "CONCEPT_REBIRTH": {
+      "label": "Rebirth / transmigration / cycle",
+      "category": "concept",
+      "weight": 1.3,
+      "aliases": {
+        "*": ["rebirth", "reincarnation", "transmigration", "metempsychosis", "cycle of birth and death", "wheel of existence", "born again"],
+        "Hinduism": ["samsara", "punarjanma", "births and deaths", "the round of births"],
+        "Buddhism": ["samsara", "the round of rebirth", "becoming", "bhava", "renewed existence"],
+        "Jainism": ["samsara", "the cycle of births", "transmigrating souls", "the eighty-four lakhs of births"],
+        "Sikhism": ["coming and going", "the wheel of reincarnation", "8.4 million species", "eighty-four lakh"],
+        "Hermeticism": ["the soul passes into", "re-embodiment"],
+        "Neoplatonism": ["descent into body", "re-embodiment"],
+        "Theosophy": ["reincarnation", "re-embodiment", "Devachan"],
+        "Ancient Greek Religion": ["metempsychosis", "Lethe"],
+        "Gnosticism": ["cast into another body"],
+        "Faithism (Oahspe)": ["re-incarnation"],
+        "Heaven's Gate": ["recycled"]
+      }
+    },
+    "CONCEPT_FINAL_JUDGMENT": {
+      "label": "Final judgment / weighing of souls",
+      "category": "concept",
+      "weight": 1.3,
+      "aliases": {
+        "*": ["Day of Judgment", "Judgment Day", "Last Judgment", "the last day", "the Day of Reckoning", "weighing of the heart", "the scales"],
+        "Islam": ["Yawm al-Qiyamah", "the Day of Resurrection", "the Hour", "the Day of Requital", "the Balance"],
+        "Christianity": ["the day of the Lord", "the great white throne", "the books were opened"],
+        "Zoroastrianism": ["Chinvat Bridge", "the Bridge of the Separator", "Frashokereti", "the renovation", "Rashnu's scales"],
+        "Ancient Egyptian Religion": ["weighing of the heart", "Hall of Two Truths", "Hall of Maati", "the Great Balance", "the forty-two judges", "Negative Confession"],
+        "Norse Religion": ["Ragnarok", "Ragnarök", "Twilight of the Gods", "the doom of the gods"],
+        "Second Temple Judaism": ["the great judgment", "the day of the great judgment"],
+        "Ethiopian Orthodox Christianity": ["the day of the great judgment", "the Elect One shall sit"],
+        "Mandaeism": ["the Day of Judgment", "the scales of Abatur", "Abatur"],
+        "Hinduism": ["Yama's judgment", "Chitragupta"],
+        "Sikhism": ["the Court of the Lord", "the Righteous Judge", "Dharam Raaj", "the Messenger of Death"]
+      }
+    },
+    "CONCEPT_FLOOD_DESTRUCTION": {
+      "label": "World-flood / world-destruction",
+      "category": "concept",
+      "weight": 1.4,
+      "aliases": {
+        "*": ["the flood", "the deluge", "great flood", "the ark", "the waters prevailed", "destruction of mankind"],
+        "Mesopotamian Religion": ["abubu", "the flood-storm", "the boat", "the ship", "Utnapishtim's boat"],
+        "Hinduism": ["pralaya", "the great fish", "Matsya", "dissolution"],
+        "Islam": ["the Flood", "the Ship", "the people of Nuh"],
+        "Ancient Greek Religion": ["Deucalion's flood", "the chest"],
+        "Norse Religion": ["Ragnarok", "the earth sinks into the sea"],
+        "Maya Religion": ["a great flood", "the resin", "the wooden people were destroyed"],
+        "Hawaiian Religion": ["Kai-a-ka-hinalii", "the sea of Kahinalii"],
+        "Faithism (Oahspe)": ["the submersion of Pan", "Pan"],
+        "Zoroastrianism": ["the winter of Malkosh", "the Var of Yima"],
+        "Theosophy": ["the sinking of Atlantis", "Atlantis"]
+      },
+      "exact": ["Pan"],
+      "scoped_only": ["Pan", "the boat", "the ship", "the chest", "dissolution", "the Ship"]
+    },
+    "CONCEPT_PRIMORDIAL_CHAOS": {
+      "label": "Primordial chaos / waters / void",
+      "category": "concept",
+      "weight": 1.3,
+      "aliases": {
+        "*": ["chaos", "the deep", "the abyss", "the void", "primeval waters", "without form, and void", "the face of the waters"],
+        "Mesopotamian Religion": ["Apsu", "Tiamat", "Mummu", "the primeval sea"],
+        "Ancient Egyptian Religion": ["Nun", "Nu", "the primeval waters", "the watery abyss"],
+        "Norse Religion": ["Ginnungagap", "the yawning gap", "Ymir", "Niflheim and Muspelheim"],
+        "Ancient Greek Religion": ["Chaos", "Erebus", "Nyx"],
+        "Hinduism": ["the waters", "darkness covered by darkness", "neither being nor non-being", "Hiranyagarbha", "the golden germ"],
+        "Taoism": ["Hun-tun", "Hundun", "the nameless", "non-being"],
+        "Shinto": ["drifting oil", "floating like a jellyfish", "the brine"],
+        "Maya Religion": ["the sea alone was calm", "the expanse of the sky", "there was not yet one person"],
+        "Hawaiian Religion": ["Po", "the night", "the slime"],
+        "Finnic Religion & Myth": ["the waters", "the egg of the teal"],
+        "Gnosticism": ["the chaos", "the abyss"],
+        "Hermeticism": ["a darkness", "moist nature"]
+      },
+      "exact": ["Nun", "Nu", "Po", "Chaos"],
+      "scoped_only": ["Nun", "Nu", "Po", "the night", "the waters", "the brine", "the slime"]
+    },
+    "CONCEPT_COSMIC_COMBAT": {
+      "label": "Creation through divine combat (Chaoskampf)",
+      "category": "concept",
+      "weight": 1.4,
+      "aliases": {
+        "*": ["slew the dragon", "smote the serpent", "crushed the head", "split her in two", "defeated the monster"],
+        "Mesopotamian Religion": ["Marduk slew Tiamat", "split her like a shellfish", "the battle with Tiamat", "the Tablets of Destiny"],
+        "Norse Religion": ["slew Ymir", "of Ymir's flesh", "Ymir's skull"],
+        "Hinduism": ["slew Vritra", "Vritra-slayer", "Indra slew the dragon"],
+        "Ancient Egyptian Religion": ["overthrow of Apep", "slaying of Apophis"],
+        "Judaism": ["Leviathan", "Rahab", "broke the heads of the dragons"],
+        "Christianity": ["the great dragon was cast out", "Michael and his angels fought"],
+        "Ancient Greek Religion": ["Titanomachy", "Typhon", "the Titans"],
+        "Zoroastrianism": ["Azi Dahaka", "the dragon Dahak"]
+      }
+    },
+    "REALM_UNDERWORLD": {
+      "label": "Underworld / hell / land of the dead",
+      "category": "realm",
+      "weight": 1.2,
+      "aliases": {
+        "*": ["hell", "the underworld", "the netherworld", "the pit", "land of the dead", "abode of the dead", "outer darkness", "lake of fire"],
+        "Judaism": ["Sheol", "Gehenna", "Gehinnom", "Abaddon", "the pit"],
+        "Christianity": ["Hades", "Gehenna", "hell fire", "the bottomless pit"],
+        "Islam": ["Jahannam", "the Fire", "Hell", "Sijjin", "Hutamah", "Saqar"],
+        "Ancient Greek Religion": ["Hades", "Tartarus", "Erebus", "the house of Hades", "Acheron", "Styx"],
+        "Ancient Egyptian Religion": ["Duat", "Tuat", "Amenti", "Amentet", "the Lake of Fire"],
+        "Mesopotamian Religion": ["Irkalla", "Arallu", "Kur", "the house of darkness", "the land of no return", "the house of dust"],
+        "Norse Religion": ["Hel", "Helheim", "Niflhel", "Niflheim", "Nastrond"],
+        "Maya Religion": ["Xibalba", "the Place of Fear"],
+        "Shinto": ["Yomi", "Yomotsu-kuni", "the Land of Night", "Hades"],
+        "Hinduism": ["Naraka", "the hells", "the dark worlds", "Yama's realm", "asurya worlds"],
+        "Buddhism": ["Niraya", "Naraka", "Avici", "the hells", "states of woe"],
+        "Jainism": ["hells", "hell-beings", "infernal regions", "the seventh hell"],
+        "Zoroastrianism": ["the House of Lies", "Drujo Demana", "the worst existence", "Duzakh"],
+        "Finnic Religion & Myth": ["Tuonela", "Manala", "the river of Tuoni"],
+        "Hawaiian Religion": ["Po", "Milu", "the lua"],
+        "Mandaeism": ["the worlds of darkness", "the seven planets", "the Sea of Suf"],
+        "Gnosticism": ["outer darkness", "the chaos", "the realm of the archons"],
+        "Celtic Religion & Myth": ["the Otherworld"],
+        "Faithism (Oahspe)": ["hells", "the hells of Satan"],
+        "Swedenborgianism (New Church)": ["the hells", "hell"],
+        "Urantia Movement": ["the Lucifer rebellion's prison worlds"]
+      },
+      "exact": ["Hel", "Kur", "Po", "Milu", "Hell", "the Fire"],
+      "scoped_only": ["Hel", "Kur", "Po", "the Fire", "the pit", "Milu"]
+    },
+    "REALM_PARADISE": {
+      "label": "Paradise / heaven / blessed realm",
+      "category": "realm",
+      "weight": 1.2,
+      "aliases": {
+        "*": ["heaven", "paradise", "Eden", "the Garden", "kingdom of heaven", "kingdom of God", "the heavenly city", "new Jerusalem", "abode of the blessed", "the blessed realm"],
+        "Islam": ["Jannah", "Firdaus", "Firdaws", "the Garden", "Gardens of Eden", "gardens underneath which rivers flow", "Sidrat al-Muntaha"],
+        "Hinduism": ["Svarga", "Swarga", "Vaikuntha", "Brahmaloka", "world of Brahman", "the world of the fathers", "Indra's heaven", "the highest abode"],
+        "Buddhism": ["Sukhavati", "the Pure Land", "Tushita", "the heaven of the Thirty-three", "deva-world", "Nirvana", "Nibbana"],
+        "Jainism": ["Siddhashila", "the abode of the perfected", "the heavens", "Isatpragbhara"],
+        "Sikhism": ["Sach Khand", "the Realm of Truth", "the Lord's Court", "Darbar"],
+        "Zoroastrianism": ["Garo Nmana", "House of Song", "the Best Existence", "Vahishta Ahu", "Behesht"],
+        "Ancient Egyptian Religion": ["Aaru", "Sekhet-Aaru", "Field of Reeds", "Sekhet-hetepet", "Field of Peace", "Amenti"],
+        "Ancient Greek Religion": ["Elysium", "Elysian Fields", "Isles of the Blessed", "Olympus"],
+        "Norse Religion": ["Valhalla", "Asgard", "Gimle", "Folkvang"],
+        "Celtic Religion & Myth": ["Tir na n-Og", "Mag Mell", "the Land of Promise", "Avalon", "Emain Ablach"],
+        "Shinto": ["Takamagahara", "the Plain of High Heaven"],
+        "Hawaiian Religion": ["Kahiki", "Paliuli", "the hidden land of Kane"],
+        "Gnosticism": ["Pleroma", "the Treasury of Light", "the Aeons", "the Ogdoad"],
+        "Hermeticism": ["the Ogdoad", "the Eighth Sphere"],
+        "Mandaeism": ["the World of Light", "Mshunia Kushta", "the House of Life"],
+        "Kabbalah (Jewish Mysticism)": ["Gan Eden", "the upper Garden", "the World to Come", "Olam HaBa"],
+        "Judaism": ["Gan Eden", "the World to Come", "Olam HaBa", "Abraham's bosom"],
+        "Faithism (Oahspe)": ["Nirvana", "etherean worlds", "the emancipated heavens"],
+        "Urantia Movement": ["Paradise", "Havona", "the mansion worlds"],
+        "Swedenborgianism (New Church)": ["the heavens", "the celestial kingdom"],
+        "Latter-day Saints": ["the celestial kingdom", "paradise of God"],
+        "Heaven's Gate": ["the Kingdom of Heaven", "the Evolutionary Level Above Human", "Next Level"],
+        "Theosophy": ["Devachan", "Nirvana"],
+        "Italian Witchcraft (Stregheria)": ["the realm of Diana"]
+      },
+      "exact": ["Eden", "Darbar", "Amenti"],
+      "scoped_only": ["Darbar", "the Garden", "Next Level"]
+    },
+    "CONCEPT_RESURRECTION_EMPTY_TOMB": {
+      "label": "Resurrection / empty tomb / rising from death",
+      "category": "concept",
+      "weight": 1.5,
+      "aliases": {
+        "*": ["resurrection", "rose from the dead", "risen from the dead", "he is risen", "he is not here", "the empty tomb", "the sepulchre", "the stone was rolled away", "rolled away the stone", "the third day", "raised from the dead", "rise again"],
+        "Islam": ["they slew him not", "nor crucified him", "Allah raised him up", "it was made to appear so", "the Day of Resurrection"],
+        "Early Christian Apocrypha & Apostolic Fathers": ["the sepulchre", "the stone rolled away", "two men descending", "the cross followed them"],
+        "Ancient Egyptian Religion": ["Osiris rises", "he liveth again", "coming forth by day", "reconstituted"],
+        "Zoroastrianism": ["the raising of the dead", "Frashokereti", "the future body", "tan i pasen"],
+        "Urantia Movement": ["morontia form", "the resurrection of Jesus", "the empty tomb", "the morontia Jesus"],
+        "Mandaeism": ["rising up of the soul"],
+        "Christian Science": ["the resurrection", "spiritualization of thought"],
+        "Heaven's Gate": ["the Representative rose", "resurrected body"]
+      }
+    },
+    "CONCEPT_CRUCIFIXION": {
+      "label": "Crucifixion / the cross / passion",
+      "category": "concept",
+      "weight": 1.5,
+      "aliases": {
+        "*": ["crucified", "crucifixion", "the cross", "Golgotha", "Calvary", "nailed", "Pontius Pilate", "Pilate", "the passion"],
+        "Islam": ["crucified", "they slew him not nor crucified him", "it appeared so unto them", "a likeness"],
+        "Gnosticism": ["the one they nailed", "the laughing Saviour", "another, Simon, who bore the cross", "the cross of light"],
+        "Early Christian Apocrypha & Apostolic Fathers": ["Herod", "the Lord's day", "crucified him", "the cross"],
+        "Urantia Movement": ["the crucifixion", "Golgotha"],
+        "Christian Science": ["the crucifixion"],
+        "Latter-day Saints": ["crucified", "lifted up upon the cross"]
+      },
+      "scoped_only": ["Herod", "a likeness", "nailed"]
+    },
+    "CONCEPT_MYSTICAL_UNION": {
+      "label": "Mystical union / non-duality",
+      "category": "concept",
+      "weight": 1.4,
+      "aliases": {
+        "*": ["union with God", "mystical union", "become one with", "one with God", "non-duality", "the One alone"],
+        "Hinduism": ["Tat tvam asi", "That thou art", "Aham Brahmasmi", "I am Brahman", "advaita", "the Self is Brahman", "yoga with the Supreme"],
+        "Sufism": ["fana", "baqa", "wahdat al-wujud", "Ana al-Haqq", "I am the Truth", "union with the Beloved", "the drop and the ocean"],
+        "Sikhism": ["merges in the Lord", "light merges into the Light", "as water blends with water", "jot"],
+        "Kabbalah (Jewish Mysticism)": ["devekut", "cleaving to God", "union of the Holy One and the Shekinah"],
+        "Neoplatonism": ["union with the One", "the flight of the alone to the Alone", "henosis", "ecstasy"],
+        "Hermeticism": ["become God", "deification", "to be made God"],
+        "Taoism": ["become one with the Tao", "the One", "forget the self", "sitting in forgetfulness"],
+        "Gnosticism": ["become one", "the bridal chamber", "make the two one"],
+        "Christianity": ["I and my Father are one", "I in them, and thou in me"],
+        "Christian Science": ["oneness with God", "reflection of God"],
+        "New Thought": ["THE ALL is in all", "Universal Mind"],
+        "Theosophy": ["at-one-ment", "union with the Absolute"]
+      }
+    },
+    "PRAC_PRAYER_MEDITATION": {
+      "label": "Prayer, meditation & remembrance",
+      "category": "practice",
+      "weight": 1,
+      "aliases": {
+        "*": ["prayer", "pray", "meditation", "contemplation", "remembrance", "devotion", "supplication", "silent prayer"],
+        "Islam": ["salat", "salah", "dua", "du'a", "dhikr", "the prayer", "prostration", "rak'ah"],
+        "Sufism": ["dhikr", "zikr", "muraqaba", "sama", "remembrance of God"],
+        "Hinduism": ["dhyana", "japa", "yoga", "samadhi", "pranayama", "puja", "upasana", "sandhya"],
+        "Buddhism": ["jhana", "dhyana", "samadhi", "mindfulness", "sati", "vipassana", "samatha", "zazen", "meditation on the breath"],
+        "Jainism": ["samayika", "dhyana", "pratikramana", "kayotsarga"],
+        "Sikhism": ["simran", "Naam Simran", "meditate on the Naam", "japa", "kirtan", "ardas", "chant the Name"],
+        "Judaism": ["tefillah", "Shema", "Amidah", "davening"],
+        "Kabbalah (Jewish Mysticism)": ["kavanah", "yichud", "meditation on the Sephiroth"],
+        "Taoism": ["sitting in forgetfulness", "fasting of the mind", "guarding the One", "embracing the One"],
+        "Confucianism": ["self-examination", "reflection", "cultivation of the person"],
+        "Zoroastrianism": ["Ahunavar", "Ashem Vohu", "the Gathas recited", "manthra"],
+        "Hermeticism": ["silence", "hymn of praise", "the secret hymnody"],
+        "Neoplatonism": ["contemplation", "theoria"],
+        "Chaldean Oracles (Theurgy)": ["theurgy", "invocation"],
+        "New Thought": ["mental transmutation", "concentration", "affirmation"],
+        "Christian Science": ["prayer", "spiritual understanding"],
+        "Theosophy": ["meditation", "concentration"]
+      },
+      "exact": ["sati", "sama", "yoga"],
+      "scoped_only": ["sati", "sama", "silence", "reflection", "concentration"]
+    },
+    "PRAC_CHARITY": {
+      "label": "Charity, almsgiving & selfless service",
+      "category": "practice",
+      "weight": 1,
+      "aliases": {
+        "*": ["charity", "alms", "almsgiving", "give to the poor", "feed the hungry", "generosity", "selfless service"],
+        "Islam": ["zakat", "zakah", "sadaqah", "sadaqa", "spend in the way of Allah", "the poor-due", "the poor-rate"],
+        "Judaism": ["tzedakah", "tsedakah", "gemilut chasadim", "the corner of the field", "the gleanings"],
+        "Hinduism": ["dana", "daana", "gift", "giving of gifts", "dakshina", "annadana"],
+        "Buddhism": ["dana", "giving", "generosity", "almsfood", "alms-bowl"],
+        "Jainism": ["dana", "almsgiving to monks", "proper alms"],
+        "Sikhism": ["seva", "sewa", "langar", "daswandh", "vand chhakna", "share with others"],
+        "Zoroastrianism": ["charity to the righteous", "the Ashem gift"],
+        "Christianity": ["almsdeeds", "give to him that asketh", "love of neighbour"],
+        "Confucianism": ["benevolence to the people", "relieve the distressed"]
+      },
+      "exact": ["dana", "gift"],
+      "scoped_only": ["dana", "gift", "giving"]
+    },
+    "PRAC_FASTING_ASCETICISM": {
+      "label": "Fasting, austerity & renunciation",
+      "category": "practice",
+      "weight": 1,
+      "aliases": {
+        "*": ["fasting", "fast", "abstinence", "asceticism", "austerity", "renunciation", "self-denial", "celibacy", "vigil"],
+        "Islam": ["sawm", "siyam", "Ramadan", "i'tikaf"],
+        "Hinduism": ["tapas", "vrata", "upavasa", "sannyasa", "vairagya", "brahmacharya"],
+        "Jainism": ["tapas", "austerities", "sallekhana", "santhara", "the great vows", "mahavrata", "posaha"],
+        "Buddhism": ["the ascetic practices", "dhutanga", "going forth", "the homeless life", "renunciation"],
+        "Judaism": ["Yom Kippur", "afflict your souls", "Nazirite vow"],
+        "Sufism": ["zuhd", "poverty", "faqr", "the dervish path"],
+        "Taoism": ["fasting of the heart", "fasting of the mind"],
+        "Gnosticism": ["fast from the world", "renounce the world"],
+        "Neoplatonism": ["purification", "separation from the body"]
+      },
+      "scoped_only": ["poverty", "purification", "fast"]
+    },
+    "VIRTUE_NONVIOLENCE": {
+      "label": "Non-violence / harmlessness / love of enemies",
+      "category": "virtue",
+      "weight": 1.4,
+      "aliases": {
+        "*": ["non-violence", "nonviolence", "harmlessness", "do no harm", "turn the other cheek", "love your enemies", "resist not evil", "thou shalt not kill", "do not kill", "return good for evil"],
+        "Jainism": ["ahimsa", "non-injury", "do not injure living beings", "all beings are fond of life", "nobody should kill", "the first great vow"],
+        "Hinduism": ["ahimsa", "non-injury", "harmlessness to all creatures", "abstention from injury"],
+        "Buddhism": ["avihimsa", "harmlessness", "abstain from killing", "hatred ceases by love", "the first precept", "all tremble at the rod"],
+        "Taoism": ["weapons are instruments of evil omen", "the soft overcomes the hard", "not contending", "non-striving"],
+        "Christianity": ["blessed are the peacemakers", "put up again thy sword", "overcome evil with good"],
+        "Sikhism": ["do not strike back", "forgiveness is my weapon"],
+        "Christian Science": ["love your enemies"],
+        "Bahá'í": ["consort with all religions in amity"]
+      }
+    },
+    "VIRTUE_HOLY_WAR": {
+      "label": "Righteous war / duty to fight",
+      "category": "virtue",
+      "weight": 1.3,
+      "aliases": {
+        "*": ["holy war", "righteous war", "fight in the way of", "slay them", "utterly destroy", "the battle is the Lord's", "smite them", "put to the sword"],
+        "Hinduism": ["Kurukshetra", "the duty of a Kshatriya", "fight, O Bharata", "therefore fight", "Arjuna", "the field of dharma", "stand up and fight"],
+        "Islam": ["jihad", "fight in the way of Allah", "slay them wherever ye find them", "qital", "those who fight"],
+        "Judaism": ["herem", "devoted to destruction", "the wars of the Lord"],
+        "Christianity": ["utterly destroyed", "the LORD fought for Israel", "Joshua", "Jericho", "smote all the souls"],
+        "Norse Religion": ["Einherjar", "the slain warriors", "Valhalla's warriors"],
+        "Sikhism": ["the Khalsa", "Chandi di Var", "the sword"],
+        "Zoroastrianism": ["smite the daevas", "battle against the Lie"],
+        "Latter-day Saints": ["the title of liberty", "Moroni", "the stripling warriors"]
+      },
+      "scoped_only": ["Arjuna", "Joshua", "the sword", "Moroni", "the Khalsa"]
+    },
+    "VIRTUE_COMPASSION": {
+      "label": "Compassion, mercy & loving-kindness",
+      "category": "virtue",
+      "weight": 1,
+      "aliases": {
+        "*": ["compassion", "mercy", "loving-kindness", "kindness", "pity", "love", "charity"],
+        "Buddhism": ["karuna", "metta", "maitri", "loving-kindness", "the four immeasurables", "brahmaviharas"],
+        "Hinduism": ["daya", "karuna", "kripa", "compassion for all beings"],
+        "Jainism": ["daya", "anukampa", "compassion for living beings"],
+        "Islam": ["rahmah", "Ar-Rahman", "Ar-Rahim", "the Beneficent, the Merciful"],
+        "Sufism": ["rahmah", "mercy", "the Compassionate"],
+        "Judaism": ["chesed", "hesed", "rachamim", "lovingkindness"],
+        "Kabbalah (Jewish Mysticism)": ["Chesed", "Rachamim", "Tiphereth"],
+        "Christianity": ["agape", "charity", "bowels of mercies"],
+        "Confucianism": ["ren", "jen", "benevolence", "humaneness", "reciprocity", "shu"],
+        "Taoism": ["tz'u", "ci", "gentle compassion", "the three treasures"],
+        "Sikhism": ["daya", "kirpa", "mehar", "nadar", "the Merciful Lord"],
+        "Bahá'í": ["loving-kindness", "bounty"]
+      },
+      "exact": ["ren", "jen", "shu", "ci", "daya"],
+      "scoped_only": ["ren", "jen", "shu", "ci", "love", "charity", "kindness"]
+    },
+    "VIRTUE_GOLDEN_RULE": {
+      "label": "Golden Rule / reciprocity",
+      "category": "virtue",
+      "weight": 1.6,
+      "aliases": {
+        "*": ["do unto others", "as ye would that men should do to you", "love thy neighbour as thyself", "what is hateful to you", "do not do to others", "reciprocity", "as you would be done by"],
+        "Confucianism": ["shu", "what you do not want done to yourself, do not do to others", "reciprocity", "the measuring square"],
+        "Hinduism": ["one should not behave towards others in a way which is disagreeable to oneself", "regard all beings as oneself", "the same self in all beings"],
+        "Buddhism": ["comparing oneself with others", "hurt not others in ways that you yourself would find hurtful", "as I am, so are they"],
+        "Jainism": ["as it would be to you, so it is to all", "all beings are fond of life", "in happiness and suffering, regard all creatures as yourself"],
+        "Islam": ["wishes for his brother what he wishes for himself", "none of you truly believes until"],
+        "Judaism": ["what is hateful to you, do not do to your fellow", "love thy neighbour"],
+        "Zoroastrianism": ["that nature only is good which shall not do unto another"],
+        "Taoism": ["regard your neighbour's gain as your own gain"],
+        "Bahá'í": ["choose thou for thy neighbour that which thou choosest for thyself"]
+      },
+      "exact": ["shu"],
+      "scoped_only": ["shu"]
+    },
+    "VIRTUE_HUMILITY_EGO": {
+      "label": "Humility & the death of ego",
+      "category": "virtue",
+      "weight": 1,
+      "aliases": {
+        "*": ["humility", "humble", "meekness", "lowliness", "pride", "ego", "self-conceit"],
+        "Sikhism": ["haumai", "ego", "egotism", "the dust of the feet of the Saints"],
+        "Hinduism": ["ahankara", "egoism", "I-ness", "I-making"],
+        "Buddhism": ["conceit", "mana", "the conceit 'I am'", "self-view"],
+        "Sufism": ["the carnal self", "nafs", "self-annihilation", "poverty"],
+        "Taoism": ["the low place", "the valley", "like water which seeks the low"],
+        "Christianity": ["the meek", "poor in spirit", "the last shall be first"],
+        "Islam": ["kibr", "arrogance", "walk not proudly"]
+      },
+      "exact": ["mana"],
+      "scoped_only": ["mana", "the valley", "poverty"]
+    },
+    "SYM_LIGHT": {
+      "label": "Divine light / radiance",
+      "category": "symbol",
+      "weight": 1,
+      "aliases": {
+        "*": ["light", "the Light", "divine light", "radiance", "glory", "illumination", "the true light"],
+        "Islam": ["Nur", "light upon light", "the Light of the heavens and the earth"],
+        "Sufism": ["Nur", "the light of Muhammad", "the lamp"],
+        "Hinduism": ["jyoti", "tejas", "the light of lights", "self-luminous"],
+        "Sikhism": ["Jot", "Divine Light", "the Light of the Lord"],
+        "Zoroastrianism": ["Khvarenah", "the endless lights", "Anaghra Raocha", "glory"],
+        "Kabbalah (Jewish Mysticism)": ["Ohr Ein Sof", "the hidden light", "Zohar", "the Shekinah", "splendour"],
+        "Gnosticism": ["the Light", "the luminaries", "the Treasury of Light", "the spark"],
+        "Mandaeism": ["the World of Light", "Light", "the King of Light", "Ziwa"],
+        "Hermeticism": ["Light and Life", "the Light-Mind"],
+        "Neoplatonism": ["the Light", "irradiation"],
+        "Buddhism": ["Amitabha", "boundless light", "the light from the Buddha's brow"],
+        "Ancient Egyptian Religion": ["the light of Ra", "the Shining One", "akh"]
+      },
+      "scoped_only": ["Zohar", "glory", "akh", "Light"]
+    },
+    "SYM_TREE_OF_LIFE": {
+      "label": "Tree of Life / World Tree",
+      "category": "symbol",
+      "weight": 1.3,
+      "aliases": {
+        "*": ["tree of life", "tree of knowledge", "world tree", "sacred tree", "tree of immortality"],
+        "Norse Religion": ["Yggdrasil", "the ash Yggdrasil", "Mimameid"],
+        "Hinduism": ["Ashvattha", "the eternal fig tree", "the inverted tree", "roots above"],
+        "Buddhism": ["the Bodhi tree", "the tree of enlightenment"],
+        "Kabbalah (Jewish Mysticism)": ["Etz Chaim", "the Tree of the Sephiroth"],
+        "Islam": ["the Lote-tree", "Sidrat al-Muntaha", "the tree of immortality", "the Tuba tree"],
+        "Zoroastrianism": ["Gaokerena", "the white Haoma", "the Tree of All Seeds"],
+        "Mesopotamian Religion": ["the huluppu tree", "the plant of life", "the plant of rejuvenation"],
+        "Ancient Egyptian Religion": ["the sycamore", "the ished tree", "the tree of Nut"],
+        "Maya Religion": ["the calabash tree", "the ceiba"],
+        "Christianity": ["the tree of life", "the tree in the midst of the garden"],
+        "Gnosticism": ["the tree of knowledge", "the tree of life"]
+      }
+    },
+    "SYM_SERPENT": {
+      "label": "Sacred / cosmic serpent",
+      "category": "symbol",
+      "weight": 1,
+      "aliases": {
+        "*": ["serpent", "snake", "dragon", "the old serpent"],
+        "Norse Religion": ["Jormungandr", "Midgard Serpent", "Nidhogg"],
+        "Ancient Egyptian Religion": ["Apep", "Apophis", "the uraeus", "Mehen", "Nehebkau"],
+        "Mesopotamian Religion": ["Tiamat", "the serpent that stole the plant", "Mushhushshu"],
+        "Hinduism": ["Ananta", "Shesha", "Vasuki", "Vritra", "nagas", "Kaliya"],
+        "Buddhism": ["Mucalinda", "nagas", "naga king"],
+        "Maya Religion": ["Gucumatz", "Kukulcan", "Feathered Serpent", "Quetzal Serpent"],
+        "Judaism": ["Nachash", "Leviathan", "the brazen serpent", "Nehushtan"],
+        "Gnosticism": ["the instructor", "the serpent who taught", "Ophis"],
+        "Zoroastrianism": ["Azi Dahaka", "Zohak"],
+        "Thelema": ["the Serpent", "Hadit the serpent"],
+        "Theosophy": ["the Serpent of Wisdom", "Kundalini"]
+      }
+    },
+    "PLACE_SACRED_CITY": {
+      "label": "Holy city / sacred mountain / temple",
+      "category": "place",
+      "weight": 1,
+      "aliases": {
+        "*": ["Jerusalem", "Zion", "the holy city", "the temple", "the holy mountain", "Mount Sinai", "Horeb"],
+        "Islam": ["Mecca", "Makkah", "Medina", "the Ka'bah", "the Sacred Mosque", "the Inviolable Place of Worship", "Bakkah", "al-Aqsa"],
+        "Hinduism": ["Meru", "Mount Meru", "Kailasa", "Benares", "Kashi", "Ganga"],
+        "Buddhism": ["Vulture Peak", "Gridhrakuta", "Jetavana", "Bodh Gaya", "Rajagaha"],
+        "Jainism": ["Mount Meru", "the samavasarana"],
+        "Sikhism": ["Harmandir", "the Pool of Nectar", "Amritsar", "the Golden Temple"],
+        "Zoroastrianism": ["Hara Berezaiti", "Alborz", "the peak of Hukairya", "Airyanem Vaejah"],
+        "Ancient Greek Religion": ["Olympus", "Delphi", "Mount Ida"],
+        "Norse Religion": ["Asgard", "Bifrost", "Valaskjalf"],
+        "Shinto": ["Ise", "Mount Takachiho", "Izumo"],
+        "Bahá'í": ["Akka", "the Most Great Prison"],
+        "Mesopotamian Religion": ["Babylon", "Esagila", "Nippur", "Uruk", "Eridu"],
+        "Ancient Egyptian Religion": ["Heliopolis", "Annu", "Abydos", "Thebes", "Memphis"]
+      }
+    },
+    "SACRED_RIVER_WATER": {
+      "label": "Sacred river / water of life / baptism",
+      "category": "symbol",
+      "weight": 1,
+      "aliases": {
+        "*": ["water of life", "living water", "river of life", "baptism", "baptize", "holy water", "ablution"],
+        "Mandaeism": ["Yardena", "the Jordan", "living water", "masbuta", "baptism"],
+        "Hinduism": ["Ganga", "Ganges", "Sarasvati", "the soma stream", "amrita", "the waters"],
+        "Sikhism": ["Amrit", "the Pool of Nectar", "the Ambrosial Nectar", "bathing at sacred shrines"],
+        "Islam": ["Zamzam", "wudu", "ghusl", "the river of Kawthar", "Salsabil"],
+        "Zoroastrianism": ["Ardvi Sura Anahita", "Anahita", "the Good Waters"],
+        "Christianity": ["baptized", "the river Jordan", "born of water and of the spirit"],
+        "Shinto": ["misogi", "purification by water", "harai"],
+        "Ancient Egyptian Religion": ["the Nile", "Hapi", "the libation water"],
+        "Mesopotamian Religion": ["the water of life", "the river Hubur"],
+        "Ancient Greek Religion": ["Lethe", "Styx", "Mnemosyne"],
+        "Norse Religion": ["Mimir's well", "the Well of Urd", "Hvergelmir"]
+      },
+      "scoped_only": ["the waters", "Amrit"]
+    }
+  }
+}
