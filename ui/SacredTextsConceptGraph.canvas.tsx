@@ -297,11 +297,11 @@ const didFit = useRef<boolean>(false);
 useEffect(() => { if (!didFit.current) { didFit.current = true; return; } const s = st.current; if (s.sel && (s.sel.kind === "book" || s.sel.kind === "pair")) return; const t = setTimeout(() => fitView(), 20); return () => clearTimeout(t); }, [shown, off, layout, concept, thr]);
 useEffect(() => {
 if (!showGuide) return;
-const prevH = document.documentElement.style.overflow, prevB = document.body.style.overflow;
-document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden";
+const prevH = document.documentElement.style.overflowY, prevB = document.body.style.overflowY;
+document.documentElement.style.overflowY = "hidden"; document.body.style.overflowY = "hidden";
 const h = (e: KeyboardEvent) => { if (e.key === "Escape") setShowGuide(false); };
 window.addEventListener("keydown", h);
-return () => { window.removeEventListener("keydown", h); document.documentElement.style.overflow = prevH; document.body.style.overflow = prevB; };
+return () => { window.removeEventListener("keydown", h); document.documentElement.style.overflowY = prevH; document.body.style.overflowY = prevB; };
 }, [showGuide]);
 
 const flyTo = useCallback((p: number[], dist: number) => { tgt.current.t = p.slice(); tgt.current.dist = dist; }, []);
@@ -350,7 +350,7 @@ const vw = window.innerWidth || 1024; setVw((prev) => (prev === vw ? prev : vw))
 const cw = wrap.clientWidth > 0 ? wrap.clientWidth : Math.min(vw - 24, 1200);
 const ch = wrap.clientHeight;
 const mn = miniRef.current;
-if (W > 0 && mn === lastMn && Math.abs(cw - lastCW) <= 1) return;
+if (W > 0 && mn === lastMn && Math.abs(cw - lastCW) <= 1 && (!mn || Math.abs(ch - H) <= 1)) return;
 lastCW = cw; lastMn = mn;
 const nW = mn ? Math.max(60, Math.floor(cw)) : Math.max(260, Math.floor(cw));
 const nH = mn ? Math.max(40, Math.floor(ch || pipH)) : (nW < 640 ? 440 : 620);
@@ -1503,7 +1503,7 @@ const topBar = (
 );
 return (
 <Page title="Sacred Texts Concept Graph" width="full" summary={TOTAL.toLocaleString() + " real passages from " + DATA.R.length + " traditions in " + FAMILIES.length + " families, in " + NB + " books linked by " + NC + " shared themes and " + DATA.E.length.toLocaleString() + " book-to-book bridges. Explore where scriptures from different times and places talk about the same ideas."}>
-<style>{"html,body{scrollbar-gutter:stable;overflow-x:hidden}"}</style>
+<style>{"html{scrollbar-gutter:stable;overflow-x:clip}"}</style>
 {guide()}
 <Section heading="3D explorer">
 <div style={{ width: "100%", maxWidth: 2000, margin: "0 auto", minWidth: 0 }}>
