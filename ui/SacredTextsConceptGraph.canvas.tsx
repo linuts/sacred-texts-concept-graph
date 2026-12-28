@@ -218,11 +218,7 @@ setTradHl(null);
 wasPip.current = pip;
 }, [pip]);
 const guideRef = useRef<HTMLDivElement | null>(null);
-const openGuide = () => {
-setShowGuide(true);
-try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_e) { /* ignore */ }
-setTimeout(() => { try { guideRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_e) { /* ignore */ } }, 30);
-};
+const openGuide = () => { setShowGuide(true); };
 const offSet = useMemo(() => new Set(off), [off]);
 const inSel = (i: number): boolean => shown.includes(DATA.B[i][1]) && !offSet.has(i);
 const activeRelCount = shown.filter((ri) => BOOKS_OF[ri].some((i) => !offSet.has(i))).length;
@@ -299,7 +295,7 @@ st.current = { mode, shown, concept, crossOnly, thr, orbit, sel, theme, vis, hit
 useEffect(() => { goalPos.current = targetPositions(layout, concept); }, [layout, concept]);
 const didFit = useRef<boolean>(false);
 useEffect(() => { if (!didFit.current) { didFit.current = true; return; } const s = st.current; if (s.sel && (s.sel.kind === "book" || s.sel.kind === "pair")) return; const t = setTimeout(() => fitView(), 20); return () => clearTimeout(t); }, [shown, off, layout, concept, thr]);
-useEffect(() => { if (!showGuide) return; const t = setTimeout(() => { try { guideRef.current?.scrollIntoView({ block: "start" }); } catch (_e) { /* ignore */ } }, 60); return () => clearTimeout(t); }, [showGuide]);
+// fixed modal stays centered without scrollIntoView
 useEffect(() => { if (!showGuide) return; const h = (e: KeyboardEvent) => { if (e.key === "Escape") setShowGuide(false); }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, [showGuide]);
 
 const flyTo = useCallback((p: number[], dist: number) => { tgt.current.t = p.slice(); tgt.current.dist = dist; }, []);
@@ -1203,8 +1199,8 @@ const step = (n: string, title: string, body: string): ReactNode => (
 </div>
 );
 return (
-<div role="dialog" aria-modal="true" aria-label="Welcome guide" onClick={closeGuide} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "24px 16px 16px", overflowY: "auto" }}>
-<div ref={guideRef} onClick={(e: { stopPropagation: () => void }) => e.stopPropagation()} style={{ position: "sticky", top: 20, margin: "0 auto", width: "100%", maxWidth: 560, maxHeight: "85vh", overflowY: "auto", background: theme.bg.elevated, color: theme.text.primary, border: "1px solid " + theme.border.default, borderRadius: 16, padding: "22px 22px 18px", fontFamily: font, boxShadow: "0 20px 60px rgba(0,0,0,0.35)" }}>
+<div role="dialog" aria-modal="true" aria-label="Welcome guide" onClick={closeGuide} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", padding: narrow ? "12px" : "24px 16px", overflow: "hidden", overscrollBehavior: "contain" }}>
+<div ref={guideRef} onClick={(e: { stopPropagation: () => void }) => e.stopPropagation()} style={{ width: "100%", maxWidth: 540, maxHeight: "82dvh", overflowY: "auto", overscrollBehavior: "contain", background: theme.bg.elevated, color: theme.text.primary, border: "1px solid " + theme.border.default, borderRadius: 16, padding: narrow ? "16px 16px 14px" : "20px 22px 16px", fontFamily: font, boxShadow: "0 20px 60px rgba(0,0,0,0.35)" }}>
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
 <div style={{ fontSize: 20, lineHeight: "26px", fontWeight: 600 }}>A 3D map of the world's sacred texts</div>
 <button onClick={closeGuide} aria-label="Close guide" style={{ border: "none", background: "transparent", color: theme.text.secondary, fontSize: 22, cursor: "pointer", lineHeight: 1, padding: 2, minWidth: TGT, minHeight: TGT }}>×</button>
