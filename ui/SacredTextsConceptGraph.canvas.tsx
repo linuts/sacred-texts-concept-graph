@@ -232,8 +232,10 @@ const thr = thrUser === null ? autoThr.t : thrUser;
 const setThr = (v: number) => setThrUser(v);
 const setRels = (r: number[]) => { setShown(r); setOff([]); };
 const [dq, setDq] = useState<string>("");
-useEffect(() => { if (dq.trim()) setWorkTab((t) => (t === "details" ? t : "bridges")); }, [dq]);
+useEffect(() => { if (dq.trim()) { setWorkTab((t) => (t === "details" ? t : "bridges")); setSearchOpen(true); } }, [dq]);
 const [searchMore, setSearchMore] = useState<boolean>(false);
+const [searchOpen, setSearchOpen] = useState<boolean>(true);
+useEffect(() => { if (!searchOpen) return; const h = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === "Enter") setSearchOpen(false); }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, [searchOpen]);
 useEffect(() => { const t = setTimeout(() => setDq(query), 130); return () => clearTimeout(t); }, [query]);
 const search = useMemo(() => {
 const q = dq.trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, "").trim().toLowerCase();
@@ -621,28 +623,33 @@ setOpenCmp("bk:" + bi + ":" + (key[0] === "p" ? "p" + rest : "s" + rest));
 const focusMatches = () => {
 if (!search) return; const ids = Array.from(search.hitBooks);
 ensureShown(Array.from(new Set(ids.map((i) => DATA.B[i][1]))));
-setSel(null); setTimeout(() => fitTo(ids), 0);
+setSel(null); setSearchOpen(false); setTimeout(() => fitTo(ids), 0);
 };
 const searchPanel = (): ReactNode => {
 if (!search) return null;
 const { q, themes, books, passages } = search; const total = themes.length + books.length + passages.length;
 type Row = { k: string; node: ReactNode };
 const rowStyle: CSSProperties = { display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderTop: "1px solid " + theme.border.subtle, padding: "7px 4px", minHeight: coarse ? 44 : 0, cursor: "pointer", fontFamily: font, color: theme.text.primary, minWidth: 0 };
-const themeRows: Row[] = themes.map((ci) => ({ k: "t" + ci, node: <button key={"t" + ci} style={rowStyle} onClick={() => { if (!shown.length) setRels(ALL.slice()); selectConcept(ci); }}><div style={{ fontSize: 13 }}>Theme: {hl(DATA.C[ci][0], q, 40)}</div><div style={small}>{DATA.T[DATA.C[ci][1]]} · reorganize the 3D view around it</div></button> }));
-const bookRows: Row[] = books.map((bi) => ({ k: "b" + bi, node: <button key={"b" + bi} style={rowStyle} onClick={() => selectBook(bi)}><div style={{ fontSize: 13, display: "flex", gap: 6, alignItems: "center" }}><span style={{ width: 9, height: 9, borderRadius: 9, background: COLORS[DATA.B[bi][1]], flex: "none" }} />{hl(DATA.B[bi][0], q, 40)}</div><div style={small}>Book · {DATA.R[DATA.B[bi][1]][0]} · {DATA.B[bi][3].toLocaleString()} passages</div></button> }));
-const passRows: Row[] = passages.map((p, k) => ({ k: "p" + k, node: <button key={"p" + k} style={rowStyle} onClick={() => openPassage(p.key, p.bi)}><div style={{ fontSize: 13, lineHeight: "18px" }}>“{hl(p.text, q, 60)}”</div><div style={{ ...small, display: "flex", gap: 6, alignItems: "center" }}><span style={{ width: 8, height: 8, borderRadius: 8, background: COLORS[DATA.B[p.bi][1]], flex: "none" }} />{p.ref} · {DATA.R[DATA.B[p.bi][1]][0]}</div></button> }));
+const themeRows: Row[] = themes.map((ci) => ({ k: "t" + ci, node: <button key={"t" + ci} style={rowStyle} onClick={() => { if (!shown.length) setRels(ALL.slice()); selectConcept(ci); setSearchOpen(false); }}><div style={{ fontSize: 13 }}>Theme: {hl(DATA.C[ci][0], q, 40)}</div><div style={small}>{DATA.T[DATA.C[ci][1]]} · reorganize the 3D view around it</div></button> }));
+const bookRows: Row[] = books.map((bi) => ({ k: "b" + bi, node: <button key={"b" + bi} style={rowStyle} onClick={() => { selectBook(bi); setSearchOpen(false); }}><div style={{ fontSize: 13, display: "flex", gap: 6, alignItems: "center" }}><span style={{ width: 9, height: 9, borderRadius: 9, background: COLORS[DATA.B[bi][1]], flex: "none" }} />{hl(DATA.B[bi][0], q, 40)}</div><div style={small}>Book · {DATA.R[DATA.B[bi][1]][0]} · {DATA.B[bi][3].toLocaleString()} passages</div></button> }));
+const passRows: Row[] = passages.map((p, k) => ({ k: "p" + k, node: <button key={"p" + k} style={rowStyle} onClick={() => { openPassage(p.key, p.bi); setSearchOpen(false); }}><div style={{ fontSize: 13, lineHeight: "18px" }}>“{hl(p.text, q, 60)}”</div><div style={{ ...small, display: "flex", gap: 6, alignItems: "center" }}><span style={{ width: 8, height: 8, borderRadius: 8, background: COLORS[DATA.B[p.bi][1]], flex: "none" }} />{p.ref} · {DATA.R[DATA.B[p.bi][1]][0]}</div></button> }));
 const preview = [...themeRows.slice(0, 1), ...bookRows.slice(0, 2)]; const all = [...themeRows, ...bookRows, ...passRows];
 for (const r of passRows) { if (preview.length >= 5) break; preview.push(r); }
 return (
-<div style={{ ...card, marginTop: 8, padding: 10 }}>
-<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+<div style={{ ...card, marginTop: 8, padding: searchOpen ? 10 : "6px 10px" }}>
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
 <div style={{ fontSize: 13, fontWeight: 600, color: theme.text.primary, minWidth: 0 }}>{total ? search.hitBooks.size + " book" + (search.hitBooks.size === 1 ? "" : "s") + " · " + passages.length + " passage" + (passages.length === 1 ? "" : "s") + (themes.length ? " · " + themes.length + " theme" + (themes.length === 1 ? "" : "s") : "") + " match “" + q + "”" : "No matches for “" + q + "”"}</div>
-<button onClick={() => { setQuery(""); setDq(""); setSearchMore(false); }} aria-label="Clear search" title="Clear search" style={{ border: "1px solid " + theme.border.default, background: "transparent", color: theme.text.primary, borderRadius: 8, padding: "2px 10px", minHeight: TGT, cursor: "pointer", fontFamily: font, fontSize: 13 }}>× Clear</button>
+<div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+{total ? <button onClick={() => setSearchOpen(!searchOpen)} style={{ border: "1px solid " + theme.border.default, background: "transparent", color: theme.text.primary, borderRadius: 8, padding: "2px 10px", minHeight: TGT, cursor: "pointer", fontFamily: font, fontSize: 13 }}>{searchOpen ? "Hide list" : "Show list"}</button> : null}
+<button onClick={() => { setQuery(""); setDq(""); setSearchMore(false); setSearchOpen(true); }} aria-label="Clear search" title="Clear search" style={{ border: "1px solid " + theme.border.default, background: "transparent", color: theme.text.primary, borderRadius: 8, padding: "2px 10px", minHeight: TGT, cursor: "pointer", fontFamily: font, fontSize: 13 }}>× Clear</button>
 </div>
+</div>
+{searchOpen ? <>
 <div style={{ ...small, margin: "4px 0 6px" }}>{search.hitBooks.size ? "Matching books are ringed in the 3D view. " : ""}Matches update as you type. Passage search covers the sample passages and nearby verses built into this page.</div>
 {search.hitBooks.size ? <div style={{ marginBottom: 4 }}>{btn("Focus matches in 3D", focusMatches, false)}</div> : null}
 <div style={searchMore ? { maxHeight: 380, overflowY: "auto" } : undefined}>{(searchMore ? all : preview).map((r) => r.node)}</div>
 {all.length > preview.length ? <div style={{ marginTop: 6 }}>{btn(searchMore ? "Show fewer" : "Show more (" + all.length + " total)", () => setSearchMore(!searchMore), false)}</div> : null}
+</> : null}
 </div>
 );
 };
