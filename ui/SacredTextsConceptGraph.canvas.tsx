@@ -421,12 +421,14 @@ const touches = selBook >= 0 && (e[0] === selBook || e[1] === selBook);
 const isPair = pair !== null && ((e[0] === pair.a && e[1] === pair.b) || (e[0] === pair.b && e[1] === pair.a));
 const hit = conceptOn && e[3].includes(s.concept);
 const cross = DATA.B[e[0]][1] !== DATA.B[e[1]][1];
-let alpha = 0.07 + 0.5 * Math.max(0, (e[2] - s.thr) / Math.max(0.01, 1 - s.thr));
-let w = (cross ? 1.0 : 0.6) + 1.6 * Math.max(0, (e[2] - s.thr) / Math.max(0.01, 1 - s.thr));
-if (selBook >= 0 || conceptOn || pair) { alpha *= touches || hit || isPair ? 3 : 0.18; if (touches || hit || isPair) w = isPair ? 4 : w + 0.8; }
+const t = Math.max(0, (e[2] - s.thr) / Math.max(0.01, 1 - s.thr));
+let alpha = (cross ? 0.34 : 0.24) + 0.56 * t;
+let w = (cross ? 1.5 : 1.05) + 2.0 * t;
+if (selBook >= 0 || conceptOn || pair) { alpha = touches || hit || isPair ? Math.max(0.78, alpha * 1.8) : alpha * 0.22; if (touches || hit || isPair) w = isPair ? 4.4 : w + 1.1; }
+const cA = COLORS[DATA.B[e[0]][1]], cB = COLORS[DATA.B[e[1]][1]];
 const g = ctx.createLinearGradient(A[0], A[1], B[0], B[1]);
-g.addColorStop(0, COLORS[DATA.B[e[0]][1]]); g.addColorStop(1, COLORS[DATA.B[e[1]][1]]);
-ctx.globalAlpha = Math.min(0.95, alpha); ctx.strokeStyle = g; ctx.lineWidth = Math.max(0.35, w * ms);
+g.addColorStop(0, cA); if (!cross) g.addColorStop(0.5, th.text.primary); g.addColorStop(1, cB);
+ctx.globalAlpha = Math.min(0.96, alpha); ctx.strokeStyle = g; ctx.lineWidth = Math.max(0.55, w * ms);
 ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
 }
 if (s.goldOn) {
@@ -514,15 +516,14 @@ if (best >= 0) return { kind: "book", i: best };
 if (s.mode === "hubs" && s.concept < 0) { let hb = -1, hd = 10 + slop; proj.current.hubs.forEach((p, i) => { if (s.concept >= 0 && s.mode !== "hubs" && i !== s.concept) return; const d = Math.hypot(p[0] - x, p[1] - y); if (d < hd) { hd = d; hb = i; } }); if (hb >= 0) return { kind: "hub", i: hb }; }
 const segD = (A: number[], B: number[]): number => { const vx = B[0] - A[0], vy = B[1] - A[1]; const L = vx * vx + vy * vy || 1; const t = Math.max(0, Math.min(1, ((x - A[0]) * vx + (y - A[1]) * vy) / L)); return Math.hypot(A[0] + t * vx - x, A[1] + t * vy - y); };
 if (s.goldOn) {
-let bg = -1, gd = 5 + slop / 2;
+let bg = -1, gd = 8 + slop * 0.9;
 GOLD.forEach((g, k) => { if (!goldVisible(g, s)) return; const A = proj.current.books[g.a], B = proj.current.books[g.b]; if (!A || !B || A[2] < 20 || B[2] < 20) return; const d = segD(A, B); if (d < gd) { gd = d; bg = k; } });
 if (bg >= 0) return { kind: "gold", i: bg };
 }
-let be = -1, ed = 4 + slop / 2;
+let be = -1, ed = 8 + slop * 0.9;
 DATA.E.forEach((e, k) => {
-if (!edgeVisible(e, s)) return; const A = proj.current.books[e[0]], B = proj.current.books[e[1]]; if (!A || !B) return;
-const vx = B[0] - A[0], vy = B[1] - A[1]; const L = vx * vx + vy * vy || 1; const t = Math.max(0, Math.min(1, ((x - A[0]) * vx + (y - A[1]) * vy) / L));
-const d = Math.hypot(A[0] + t * vx - x, A[1] + t * vy - y); if (d < ed) { ed = d; be = k; }
+if (!edgeVisible(e, s)) return; const A = proj.current.books[e[0]], B = proj.current.books[e[1]]; if (!A || !B || A[2] < 20 || B[2] < 20) return;
+const d = segD(A, B); if (d < ed) { ed = d; be = k; }
 });
 return be >= 0 ? { kind: "edge", i: be } : null;
 };
