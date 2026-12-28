@@ -414,34 +414,38 @@ const selBook = s.sel && s.sel.kind === "book" ? s.sel.i : -1;
 const pair = s.sel && s.sel.kind === "pair" ? s.sel : null;
 const conceptOn = s.concept >= 0;
 ctx.lineCap = "round";
+const hasSel = selBook >= 0 || conceptOn || pair !== null;
+const byCol = new Map<string, number[]>();
+const hiE: [number[], number[], string, string, number][] = [];
 for (const e of DATA.E) {
 if (!edgeVisible(e, s)) continue;
 const A = bp[e[0]], B = bp[e[1]]; if (A[2] < 20 || B[2] < 20) continue;
 const touches = selBook >= 0 && (e[0] === selBook || e[1] === selBook);
 const isPair = pair !== null && ((e[0] === pair.a && e[1] === pair.b) || (e[0] === pair.b && e[1] === pair.a));
 const hit = conceptOn && e[3].includes(s.concept);
-const cross = DATA.B[e[0]][1] !== DATA.B[e[1]][1];
-const t = Math.max(0, (e[2] - s.thr) / Math.max(0.01, 1 - s.thr));
-let alpha = (cross ? 0.34 : 0.24) + 0.56 * t;
-let w = (cross ? 1.5 : 1.05) + 2.0 * t;
-if (selBook >= 0 || conceptOn || pair) { alpha = touches || hit || isPair ? Math.max(0.78, alpha * 1.8) : alpha * 0.22; if (touches || hit || isPair) w = isPair ? 4.4 : w + 1.1; }
 const cA = COLORS[DATA.B[e[0]][1]], cB = COLORS[DATA.B[e[1]][1]];
+if (touches || hit || isPair) { hiE.push([A, B, cA, cB, isPair ? 4.2 : 2.6]); continue; }
+if (cA === cB) { let a = byCol.get(cA); if (!a) { a = []; byCol.set(cA, a); } a.push(A[0], A[1], B[0], B[1]); }
+else { const mx = (A[0] + B[0]) * 0.5, my = (A[1] + B[1]) * 0.5; let a = byCol.get(cA); if (!a) { a = []; byCol.set(cA, a); } a.push(A[0], A[1], mx, my); let b2 = byCol.get(cB); if (!b2) { b2 = []; byCol.set(cB, b2); } b2.push(mx, my, B[0], B[1]); }
+}
+ctx.globalAlpha = hasSel ? 0.16 : 0.46; ctx.lineWidth = Math.max(0.55, 1.65 * ms);
+byCol.forEach((pts, col) => { ctx.strokeStyle = col; ctx.beginPath(); for (let k = 0; k < pts.length; k += 4) { ctx.moveTo(pts[k], pts[k + 1]); ctx.lineTo(pts[k + 2], pts[k + 3]); } ctx.stroke(); });
+for (const [A, B, cA, cB, lw] of hiE) {
 const g = ctx.createLinearGradient(A[0], A[1], B[0], B[1]);
-g.addColorStop(0, cA); if (!cross) g.addColorStop(0.5, th.text.primary); g.addColorStop(1, cB);
-ctx.globalAlpha = Math.min(0.96, alpha); ctx.strokeStyle = g; ctx.lineWidth = Math.max(0.55, w * ms);
+g.addColorStop(0, cA); g.addColorStop(1, cB);
+ctx.globalAlpha = 0.92; ctx.strokeStyle = g; ctx.lineWidth = Math.max(0.8, lw * ms);
 ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
 }
 if (s.goldOn) {
-ctx.save(); ctx.shadowColor = "#f5c451"; ctx.shadowBlur = 8 * ms;
+const bgG: number[] = [], hiG: number[] = [];
 for (const g of GOLD) {
 if (!goldVisible(g, s)) continue;
 const A = bp[g.a], B = bp[g.b]; if (A[2] < 20 || B[2] < 20) continue;
 const on = (selBook >= 0 && (g.a === selBook || g.b === selBook)) || (pair !== null && ((g.a === pair.a && g.b === pair.b) || (g.a === pair.b && g.b === pair.a)));
-const dim = (selBook >= 0 || pair !== null) && !on;
-ctx.globalAlpha = dim ? 0.12 : on ? 0.95 : 0.6; ctx.shadowBlur = (on ? 10 : 4) * ms; ctx.strokeStyle = on ? "#f5c451" : "#eab308"; ctx.lineWidth = Math.max(0.4, (on ? 3.4 : 1.3) * ms);
-ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+(on ? hiG : bgG).push(A[0], A[1], B[0], B[1]);
 }
-ctx.restore();
+if (bgG.length) { ctx.globalAlpha = selBook >= 0 || pair !== null ? 0.14 : 0.65; ctx.strokeStyle = "#eab308"; ctx.lineWidth = Math.max(0.5, 1.45 * ms); ctx.beginPath(); for (let k = 0; k < bgG.length; k += 4) { ctx.moveTo(bgG[k], bgG[k + 1]); ctx.lineTo(bgG[k + 2], bgG[k + 3]); } ctx.stroke(); }
+if (hiG.length) { ctx.save(); ctx.shadowColor = "#f5c451"; ctx.shadowBlur = 8 * ms; ctx.globalAlpha = 0.96; ctx.strokeStyle = "#f5c451"; ctx.lineWidth = Math.max(0.8, 3.4 * ms); ctx.beginPath(); for (let k = 0; k < hiG.length; k += 4) { ctx.moveTo(hiG[k], hiG[k + 1]); ctx.lineTo(hiG[k + 2], hiG[k + 3]); } ctx.stroke(); ctx.restore(); }
 }
 if (conceptOn && s.layout === "similarity") {
 const h = hp[s.concept];
