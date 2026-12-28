@@ -193,7 +193,7 @@ const hlRef = useRef<{ b: number; x: number; y: number; up: boolean; latch: bool
 const setTradHl = (v: { b: number; x: number; y: number; up: boolean; latch: boolean } | null) => { hlRef.current = v; setTradHlState(v); };
 const hold = useRef<{ t: number; fired: boolean; id: number }>({ t: 0, fired: false, id: -1 });
 const pipW = narrow ? 168 : 224, pipH = narrow ? 126 : 168;
-const cornerXY = (c: string): { x: number; y: number } => { const m = 12; return { x: c[1] === "l" ? m : window.innerWidth - pipW - m, y: c[0] === "t" ? m : window.innerHeight - pipH - m }; };
+const cornerXY = (c: string): { x: number; y: number } => { const m = 12; const vw = Math.min(window.innerWidth || 390, document.documentElement.clientWidth || window.innerWidth || 390); const vh = Math.min(window.innerHeight || 700, document.documentElement.clientHeight || window.innerHeight || 700); return { x: c[1] === "l" ? m : vw - pipW - m, y: c[0] === "t" ? m : vh - pipH - m }; };
 useEffect(() => {
 const check = () => {
 const el = slotRef.current; if (!el) return;
@@ -205,8 +205,10 @@ return next;
 });
 };
 check();
+let io: IntersectionObserver | null = null;
+try { if (typeof IntersectionObserver !== "undefined" && slotRef.current) { io = new IntersectionObserver(() => check(), { threshold: [0, 0.05, 0.15, 0.35] }); io.observe(slotRef.current); } } catch (_e) { io = null; }
 window.addEventListener("scroll", check, true); window.addEventListener("resize", check);
-return () => { window.removeEventListener("scroll", check, true); window.removeEventListener("resize", check); };
+return () => { if (io) io.disconnect(); window.removeEventListener("scroll", check, true); window.removeEventListener("resize", check); };
 }, []);
 const wasPip = useRef<boolean>(false);
 useEffect(() => {
@@ -301,7 +303,7 @@ const prevH = document.documentElement.style.overflowY, prevB = document.body.st
 document.documentElement.style.overflowY = "hidden"; document.body.style.overflowY = "hidden";
 const h = (e: KeyboardEvent) => { if (e.key === "Escape") setShowGuide(false); };
 window.addEventListener("keydown", h);
-return () => { window.removeEventListener("keydown", h); document.documentElement.style.overflowY = prevH; document.body.style.overflowY = prevB; };
+return () => { window.removeEventListener("keydown", h); if (prevH) document.documentElement.style.overflowY = prevH; else document.documentElement.style.removeProperty("overflow-y"); if (prevB) document.body.style.overflowY = prevB; else document.body.style.removeProperty("overflow-y"); };
 }, [showGuide]);
 
 const flyTo = useCallback((p: number[], dist: number) => { tgt.current.t = p.slice(); tgt.current.dist = dist; }, []);
@@ -1503,7 +1505,6 @@ const topBar = (
 );
 return (
 <Page title="Sacred Texts Concept Graph" width="full" summary={TOTAL.toLocaleString() + " real passages from " + DATA.R.length + " traditions in " + FAMILIES.length + " families, in " + NB + " books linked by " + NC + " shared themes and " + DATA.E.length.toLocaleString() + " book-to-book bridges. Explore where scriptures from different times and places talk about the same ideas."}>
-<style>{"html{scrollbar-gutter:stable;overflow-x:clip}"}</style>
 {guide()}
 <Section heading="3D explorer">
 <div style={{ width: "100%", maxWidth: 2000, margin: "0 auto", minWidth: 0 }}>
