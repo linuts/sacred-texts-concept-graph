@@ -347,7 +347,7 @@ const mn = miniRef.current;
 if (W > 0 && mn === lastMn && Math.abs(cw - lastCW) <= 1) return;
 lastCW = cw; lastMn = mn;
 const nW = mn ? Math.max(60, Math.floor(cw)) : Math.max(260, Math.floor(cw));
-const nH = mn ? Math.max(40, Math.floor(ch || pipH)) : Math.round(nW < 640 ? Math.max(380, Math.min(520, nW * 1.15)) : Math.max(500, Math.min(760, nW * 0.62)));
+const nH = mn ? Math.max(40, Math.floor(ch || pipH)) : (nW < 640 ? 440 : 620);
 if (!mn) { fullSz.current = { w: nW, h: nH }; setSlotH((h) => (h === nH + 2 ? h : nH + 2)); }
 const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 if (nW === W && nH === H && cv.width === Math.round(nW * dpr) && cv.height === Math.round(nH * dpr)) return;
@@ -1497,6 +1497,7 @@ const topBar = (
 );
 return (
 <Page title="Sacred Texts Concept Graph" width="full" summary={TOTAL.toLocaleString() + " real passages from " + DATA.R.length + " traditions in " + FAMILIES.length + " families, in " + NB + " books linked by " + NC + " shared themes and " + DATA.E.length.toLocaleString() + " book-to-book bridges. Explore where scriptures from different times and places talk about the same ideas."}>
+<style>{"html,body{scrollbar-gutter:stable;overflow-x:hidden}"}</style>
 {guide()}
 <Section heading="3D explorer">
 <div style={{ width: "100%", maxWidth: 2000, margin: "0 auto", minWidth: 0 }}>
