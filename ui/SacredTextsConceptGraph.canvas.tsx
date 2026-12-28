@@ -198,22 +198,21 @@ useEffect(() => {
 const check = () => {
 const el = slotRef.current; if (!el) return;
 const r = el.getBoundingClientRect();
-const past = r.bottom <= Math.max(24, Math.min(80, r.height * 0.2));
-setPip((v) => (v === past ? v : past));
-if (!past) { setPipOff(false); setPipXY(null); }
-else setSlotH((h) => (h > 0 ? h : r.height));
+setPip((v) => {
+const next = v ? r.bottom < 140 : r.bottom <= 40;
+if (!next && v) { setPipOff(false); setPipXY(null); }
+return next;
+});
 };
-const measure = () => { const el = slotRef.current; if (el && !miniRef.current && !pip) { const h = el.getBoundingClientRect().height; if (h > 0) setSlotH(h); } };
-measure(); check();
-window.addEventListener("scroll", check, true); window.addEventListener("resize", check); window.addEventListener("resize", measure);
-const t = setInterval(measure, 800);
-return () => { clearInterval(t); window.removeEventListener("scroll", check, true); window.removeEventListener("resize", check); window.removeEventListener("resize", measure); };
-}, [pip]);
+check();
+window.addEventListener("scroll", check, true); window.addEventListener("resize", check);
+return () => { window.removeEventListener("scroll", check, true); window.removeEventListener("resize", check); };
+}, []);
 const wasPip = useRef<boolean>(false);
 useEffect(() => {
 if (pip && !wasPip.current) {
 const el = slotRef.current;
-if (el) { const r = el.getBoundingClientRect(); setSlotH(r.height); setPipAnim(false); setPipXY({ x: r.left, y: Math.max(0, r.top), w: r.width, h: r.height }); requestAnimationFrame(() => requestAnimationFrame(() => { setPipAnim(true); setPipXY(null); })); }
+if (el) { const r = el.getBoundingClientRect(); setPipAnim(false); setPipXY({ x: r.left, y: Math.max(0, r.top), w: r.width, h: r.height }); requestAnimationFrame(() => requestAnimationFrame(() => { setPipAnim(true); setPipXY(null); })); }
 setTradHl(null);
 }
 wasPip.current = pip;
@@ -348,7 +347,7 @@ const vh = window.innerHeight || 800;
 const mn = miniRef.current;
 const nW = mn ? Math.max(60, Math.floor(r.width)) : Math.max(260, Math.floor(cw));
 const nH = mn ? Math.max(40, Math.floor(r.height)) : Math.round(nW < 640 ? Math.max(360, Math.min(600, vh * 0.6, nW * 1.35)) : Math.max(480, Math.min(920, vh * 0.74)));
-if (!mn) fullSz.current = { w: nW, h: nH };
+if (!mn) { fullSz.current = { w: nW, h: nH }; setSlotH((h) => (h === nH + 2 ? h : nH + 2)); }
 const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 if (nW === W && nH === H && cv.width === Math.round(nW * dpr) && cv.height === Math.round(nH * dpr)) return;
 W = nW; H = nH; proj.current.H = H;
@@ -1389,7 +1388,7 @@ setPipCorner((cy < vh / 2 ? "t" : "b") + (cx < vw / 2 ? "l" : "r")); setPipXY(nu
 };
 const canvasNode = (
 <div style={{ flex: "1 1 auto", minWidth: 0, width: "100%" }}>
-<div ref={slotRef} style={{ height: pip && slotH > 0 ? slotH : undefined, scrollMarginTop: narrow ? 64 : 8, position: "relative" }}>
+<div ref={slotRef} style={{ height: slotH > 0 ? slotH : undefined, overflowAnchor: "none", scrollMarginTop: narrow ? 64 : 8, position: "relative" }}>
 <div ref={wrapRefCb} className={pip ? "sgpip" : undefined} style={pip ? { position: "fixed", left: pipBox.x, top: pipBox.y, width: pipXY && pipXY.w ? pipXY.w : pipW, height: pipXY && pipXY.h ? pipXY.h : pipH, zIndex: 46, border: "1px solid " + theme.border.default, borderRadius: 14, overflow: "hidden", boxShadow: "0 10px 30px rgba(0,0,0,0.38)", background: theme.bg.base, transition: pipAnim && !pipDrag.current.on ? "left .38s ease, top .38s ease, width .38s ease, height .38s ease, opacity .25s" : "none", visibility: pipOff ? "hidden" : "visible", opacity: pipOff ? 0 : 1, touchAction: "none" } : { position: "relative", border: "1px solid " + theme.border.default, borderRadius: 16, overflow: "hidden", minWidth: 0 }}>
 {pip ? <style>{".sgpip>*:not(canvas):not(.sgkeep){display:none!important}"}</style> : null}
 <canvas ref={cvRefCb} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onEnd} onPointerCancel={onEnd} onPointerLeave={() => { setHover(""); if (hlRef.current && !hlRef.current.latch) setTradHl(null); }} onContextMenu={(e: { preventDefault: () => void }) => e.preventDefault()} style={{ display: "block", touchAction: "none", userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none", cursor: hover ? "pointer" : "grab" }} />
